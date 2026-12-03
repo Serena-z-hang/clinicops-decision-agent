@@ -15,7 +15,7 @@ from streamlit.testing.v1 import AppTest  # noqa: E402
 
 os.environ["CLINICOPS_DISABLE_LLM"] = "1"  # never call the real model from tests
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
-PAGES = ["Dashboard", "AI Operations Analyst", "What-if Simulator", "About & Method"]
+PAGES = ["Dashboard", "AI Operations Analyst", "What-if Simulator", "Weekly Review", "About & Method"]
 
 
 def _app() -> AppTest:
@@ -53,3 +53,18 @@ def test_guardrail_from_free_text():
     next(b for b in at.button if b.label == "Analyze").click().run()
     assert not at.exception, at.exception
     assert at.session_state["last_result"]["intent"] == "out_of_scope"
+
+
+def test_weekly_review_page_offers_downloads():
+    at = _app()
+    at.sidebar.radio[0].set_value("Weekly Review").run()
+    assert not at.exception, at.exception
+    assert "Weekly Operations Review" in " ".join(m.value for m in at.markdown)
+
+
+def test_dollar_amounts_are_escaped_for_markdown():
+    """Streamlit renders text between two '$' as LaTeX; the brief must escape them."""
+    at = _app()
+    at.button(key="dec-Site 1-Primary Care").click().run()
+    shown = " ".join(m.value for m in at.markdown)
+    assert "\\$5,550" in shown

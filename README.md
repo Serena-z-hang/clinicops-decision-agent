@@ -31,18 +31,23 @@ Today this takes manual data pulls and judgment calls. ClinicOps Decision Agent:
   simulated options → recorded decision, in one workflow.
 - **Prevents common analytical mistakes:** e.g., it shows that when a provider is absent,
   utilization stays flat. The issue is capacity, not efficiency.
+- **Speaks the language of the business:** options are compared on operational effect *and*
+  estimated net weekly impact in dollars (illustrative, adjustable assumptions). Example: fully
+  backfilling an absent provider recovers 63 visits but costs more than it earns that week.
+- **Fits the weekly rhythm:** a one-click Weekly Operations Review for the ops meeting.
 - **Keeps humans accountable:** the AI explains trade-offs; the manager decides, and the
-  decision is saved into the brief.
+  decision is saved into the brief and the weekly review.
 - **Is auditable:** every number in a brief is traced to a tool output with an evidence ID.
 
 ## 2. Features
 
 | Page | What the user gets |
 |---|---|
-| **Dashboard** | Four KPI cards by site/department, weekly trend chart, rule-based anomaly flags with **Investigate** and **Recommend actions** buttons |
-| **AI Operations Analyst** | Free-text questions or button actions; an agent selects analytical tools and writes a brief with evidence IDs; automatic evidence check; options table; manager decision; downloadable brief |
-| **What-if Simulator** | Sliders for extra provider slots, new-patient slots, slot conversion, no-show rate and overbooking, with every assumption shown |
-| **About & Method** | Architecture, KPI definitions, latest evaluation results |
+| **Dashboard** | KPI cards, a site × department heatmap of what got worse, severity-coded anomaly cards with **Investigate** / **Recommend actions** buttons, and a trend chart with the normal range shaded |
+| **AI Operations Analyst** | Free-text questions or button actions; an agent selects analytical tools and writes a brief with evidence IDs; automatic evidence check; a **live workflow graph** highlighting the steps the agent took; option charts with illustrative dollar impact; manager decision; downloadable brief |
+| **What-if Simulator** | Sliders for capacity, new-patient slots, slot conversion, no-show rate, overbooking and staff hours; adjustable financial assumptions; before/after charts |
+| **Weekly Review** | One-click network-wide *Weekly Operations Review* (what changed, likely drivers, simulated options, decisions), downloadable as HTML (print to PDF) or Markdown |
+| **About & Method** | Business problem, architecture, KPI definitions, latest evaluation results |
 
 ## 3. Architecture
 
@@ -123,6 +128,7 @@ src/decision.py           rule-based diagnosis + intervention playbook
 src/router.py             clinical guardrail + rule-based routing
 src/brief.py              LLM prompts + deterministic templates
 src/validate.py           evidence validator
+src/report.py             Weekly Operations Review (Markdown + printable HTML)
 src/pipeline.py           node logic (LangGraph-independent)
 src/graph.py              LangGraph wiring + LLM tool-calling loop
 scripts/generate_data.py  regenerates data/ and the answer key
@@ -165,6 +171,7 @@ python -m pytest
 |---|---|---|
 | `tests/test_scenarios.py` | data integrity, KPI math, every planted scenario detectable, no unplanned anomalies | pandas |
 | `tests/test_agent_logic.py` | router + guardrail, tools, diagnosis, simulator, validator, deterministic end-to-end flow | pandas |
+| `tests/test_report_finance.py` | dollar math, decide briefs with validated dollars, weekly review content | pandas |
 | `tests/test_integration_graph.py` | LangGraph wiring with a **fake** LLM: tool loop, validation retry, fallbacks, every intent | langgraph, langchain-core |
 | `tests/test_app.py` | headless Streamlit UI (AppTest): pages render, buttons, guardrail | streamlit |
 
@@ -210,6 +217,12 @@ exact expected numbers.
 - Synthetic data; a real deployment needs real scheduling data, data-quality checks and
   agreed KPI definitions.
 - The simulator is a transparent planning estimate based on last week, not a forecast.
+- Dollar figures use illustrative assumptions (revenue per visit, session and staff cost), not real
+  financial data.
+- Anomaly thresholds are fixed per KPI; a production version would use segment-specific
+  control limits and seasonality.
+- No action tracking after a decision (owner, due date, did it work?), and no equity review of
+  interventions such as overbooking, which can burden patients with transportation barriers.
 - The validator checks number traceability, not whether a number is used in the right
   context.
 - The rule-based router covers common phrasings; unusual wording may need the UI buttons.

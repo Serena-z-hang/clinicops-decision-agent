@@ -1,8 +1,8 @@
 """ClinicOps Decision Agent - Streamlit app.
 
 Run:  streamlit run app.py
-On SimonBB use the port you were assigned, e.g.:
-      streamlit run app.py --server.port 16642 --server.address 0.0.0.0
+On SimonBB use your assigned port, e.g.:
+      streamlit run app.py --server.port <port> --server.address 0.0.0.0
 """
 
 from __future__ import annotations
@@ -11,16 +11,17 @@ import json
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
 from src import config as cfg
-from src import kpis, simulator, tools
+from src import kpis, report, simulator, tools
 from src.pipeline import run_deterministic
 
 ROOT = Path(__file__).resolve().parent
 MAX_AI_QUESTIONS = 20  # per browser session, protects the shared course model
-PAGES = ["Dashboard", "AI Operations Analyst", "What-if Simulator", "About & Method"]
+PAGES = ["Dashboard", "AI Operations Analyst", "What-if Simulator", "Weekly Review", "About & Method"]
 EXAMPLES = [
     "What should the operations manager investigate first?",
     "Why did pediatric visits drop at Site 2 last week?",
@@ -28,8 +29,33 @@ EXAMPLES = [
     "What should we do about the new-patient backlog at Site 3?",
     "Anything unusual at Site 3 Primary Care last week?",
 ]
+TEAL, RED, AMBER, GREEN, SLATE = "#0F766E", "#DC2626", "#D97706", "#16A34A", "#64748B"
 
 st.set_page_config(page_title="ClinicOps Decision Agent", page_icon="🏥", layout="wide")
+
+st.markdown(
+    """
+<style>
+.block-container {padding-top: 1.6rem; max-width: 1250px;}
+.hero {background: linear-gradient(120deg, #0F766E 0%, #115E59 55%, #134E4A 100%);
+       color: #fff; border-radius: 14px; padding: 22px 28px; margin-bottom: 18px;}
+.hero-title {font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em;}
+.hero-sub {opacity: .9; margin-top: 4px; font-size: 1rem;}
+.chips {margin-top: 12px;}
+.chip {display: inline-block; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25);
+       border-radius: 999px; padding: 3px 12px; font-size: .82rem; margin: 0 6px 6px 0;}
+.chip.warn {background: rgba(251,191,36,.25); border-color: rgba(251,191,36,.6);}
+.sev {display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: .75rem; font-weight: 700;
+      color: #fff; margin-right: 8px; vertical-align: middle;}
+.seg-title {font-weight: 700; font-size: 1.05rem;}
+.muted {color: #64748B; font-size: .88rem;}
+.kpi-change {font-size: .92rem; margin-top: 2px;}
+.section-label {text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; color: #64748B;
+                font-weight: 700; margin: 6px 0 2px 0;}
+</style>
+""",
+    unsafe_allow_html=True,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -73,6 +99,11 @@ def cached_run(question: str, intent, site, dept, use_llm: bool) -> dict:
     return run_deterministic(question, load_data(), intent, site, dept)
 
 
+@st.cache_data(show_spinner=False)
+def cached_scan() -> list[dict]:
+    return tools.scan_anomalies(load_data())["anomalies"]
+
+
 data = load_data()
 graph_module, llm_graph, rules_graph, engine_status = get_engine()
 
@@ -82,6 +113,9 @@ ss.setdefault("ai_count", 0)
 ss.setdefault("pending", None)
 ss.setdefault("last_result", None)
 ss.setdefault("decisions", [])
+
+LAST_END = cfg.LAST_WEEK_START + timedelta(days=6)
+WEEK_LABEL = f"{cfg.LAST_WEEK_START:%b %d} – {LAST_END:%b %d, %Y}"
 
 
 def go_analyze(question: str, intent: str | None = None, site: str | None = None, dept: str | None = None):
@@ -111,25 +145,51 @@ with st.sidebar:
     st.caption("Decision Agent for outpatient operations")
     st.radio("Navigate", PAGES, key="page", label_visibility="collapsed")
     st.divider()
-    last_end = cfg.LAST_WEEK_START + timedelta(days=6)
-    st.markdown(f"**Last week:** {cfg.LAST_WEEK_START:%b %d} – {last_end:%b %d, %Y}")
+    st.markdown(f"**Last week:** {WEEK_LABEL}")
     st.markdown(f"**Engine:** {engine_status}")
     st.toggle("Use AI model", key="use_llm", value=True, disabled=llm_graph is None,
               help="Turn off to use the rule-based pipeline (same tools and data, template answers). "
                    "Useful as a demo backup if the course model is slow.")
     st.markdown(f"**AI questions used:** {ss.ai_count} / {MAX_AI_QUESTIONS}")
     st.divider()
-    st.caption(
-        "⚠️ 100% synthetic, fictional data for an educational demo. "
-        "Operations analytics only. No clinical advice."
+    st.caption("⚠️ 100% synthetic, fictional data for an educational demo. "
+               "Operations analytics only. No clinical advice.")
+
+
+# ---------------------------------------------------------------------------
+# Shared helpers
+# ---------------------------------------------------------------------------
+def hero(title: str, subtitle: str) -> None:
+    engine_chip = "AI agent on" if (llm_graph is not None and ss.get("use_llm", True)) else "Rule-based mode"
+    st.markdown(
+        f"""<div class="hero"><div class="hero-title">{title}</div>
+        <div class="hero-sub">{subtitle}</div>
+        <div class="chips"><span class="chip">Week of {WEEK_LABEL}</span>
+        <span class="chip">3 sites · 2 departments · 13 weeks</span>
+        <span class="chip">{engine_chip}</span>
+        <span class="chip warn">Synthetic data</span></div></div>""",
+        unsafe_allow_html=True,
     )
 
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
 def _seg_label(site, dept) -> str:
     return f"{site or 'All sites'} / {dept or 'All departments'}"
+
+
+def _money(x: float) -> str:
+    return f"-${abs(round(x)):,}" if x < 0 else f"${round(x):,}"
+
+
+def md_safe(text: str) -> str:
+    """Escape '$' so Streamlit does not render text between two dollar signs as LaTeX math."""
+    return text.replace("$", "\\$")
+
+
+def _fmt_change(a: dict) -> str:
+    unit = a["unit"]
+    if unit == "%":
+        return f"{a['prior_week']}% → {a['last_week']}%"
+    return f"{a['prior_week']} → {a['last_week']} {unit}"
 
 
 def kpi_cards(site, dept) -> None:
@@ -147,34 +207,84 @@ def kpi_cards(site, dept) -> None:
               delta_color="inverse", border=True)
 
 
-def brief_markdown(result: dict) -> str:
-    v = result.get("validation") or {}
-    lines = [
-        "# ClinicOps Decision Brief",
-        f"_Generated {result.get('asked_at', '')} · synthetic data · educational demo_",
-        "",
-        f"**Question:** {result['question']}",
-        f"**Segment:** {_seg_label(result.get('site'), result.get('department'))}",
-        f"**Route:** {result.get('intent')} · **Answer source:** {result.get('answer_source')}",
-        "",
-        result.get("answer", ""),
-        "",
-        f"**Evidence check:** {'passed' if v.get('passed') else 'see warnings'} "
-        f"({v.get('checked_numbers', 0)} numbers checked)",
-    ]
-    for d in ss.decisions:
-        if d["segment"] == _seg_label(result.get("site"), result.get("department")):
-            lines.append(f"\n**Manager decision ({d['time']}):** {d['option']}. Note: {d['note'] or '-'}")
-    lines.append("\n## Evidence appendix\n```json\n" + json.dumps(result.get("evidence", []), indent=2, default=str) + "\n```")
-    return "\n".join(lines)
+def heatmap(metric: str):
+    """Site x department grid colored by how much worse/better last week was."""
+    kind = cfg.KPI_DEFINITIONS[metric]["kind"]
+    bad = tools.BAD_DIRECTION[metric]
+    rows = []
+    for s in cfg.SITES:
+        for d in cfg.DEPARTMENTS:
+            c = kpis.compute_kpis(data, cfg.LAST_WEEK_START, s, d)[metric]
+            p = kpis.compute_kpis(data, cfg.PRIOR_WEEK_START, s, d)[metric]
+            if kind == "rate":
+                change = 100 * (c - p)
+                label = f"{100 * c:.1f}%\n({change:+.1f} pp)"
+                score = bad * change / (100 * cfg.THRESHOLDS["rate_pp"])
+            else:
+                change = 100 * (c - p) / p if p else 0.0
+                value = f"{c:,.0f}" if kind == "count" else f"{c:.1f} d"
+                label = f"{value}\n({change:+.1f}%)"
+                score = bad * change / (100 * cfg.THRESHOLDS["relative"])
+            rows.append({"Site": s, "Department": d, "label": label, "score": max(-3.0, min(3.0, score)),
+                         "status": "Worse" if score >= 1 else ("Better" if score <= -1 else "Normal")})
+    df = pd.DataFrame(rows)
+    base = alt.Chart(df).encode(
+        x=alt.X("Department:N", title=None, axis=alt.Axis(labelFontSize=13, labelAngle=0, orient="top")),
+        y=alt.Y("Site:N", title=None, axis=alt.Axis(labelFontSize=13)),
+    )
+    rect = base.mark_rect(cornerRadius=8, stroke="white", strokeWidth=4).encode(
+        color=alt.Color("score:Q", legend=None,
+                        scale=alt.Scale(domain=[-3, 0, 3], range=[GREEN, "#F8FAFC", RED], interpolate="rgb")),
+        tooltip=["Site", "Department", "status"],
+    )
+    text = base.mark_text(fontSize=14, fontWeight="bold", lineBreak="\n", color="#0F172A").encode(text="label:N")
+    return (rect + text).properties(height=260)
+
+
+def trend_chart(metric: str, site, dept):
+    """Weekly line with the normal range (baseline mean ± 2 SD) and last week highlighted."""
+    kind = cfg.KPI_DEFINITIONS[metric]["kind"]
+    weekly = kpis.weekly_kpis(data, site, dept)
+    values = weekly[metric] * (100 if kind == "rate" else 1)
+    df = pd.DataFrame({"Week": pd.to_datetime(weekly["week_start"]), "Value": values.round(2)})
+    base_vals = df["Value"].iloc[: cfg.BASELINE_WEEKS]
+    mean, sd = float(base_vals.mean()), float(base_vals.std() or 0)
+    band = pd.DataFrame({"Week": [df["Week"].min(), df["Week"].max()],
+                         "lo": [mean - 2 * sd] * 2, "hi": [mean + 2 * sd] * 2})
+    unit = " (%)" if kind == "rate" else (" (days)" if kind == "days" else "")
+    title = cfg.KPI_DEFINITIONS[metric]["label"].replace(" (days)", "") + unit
+    area = alt.Chart(band).mark_area(opacity=0.14, color=TEAL).encode(x="Week:T", y="lo:Q", y2="hi:Q")
+    line = alt.Chart(df).mark_line(point=True, color=TEAL, strokeWidth=2.5).encode(
+        x=alt.X("Week:T", title=None, axis=alt.Axis(format="%b %d")),
+        y=alt.Y("Value:Q", title=title, scale=alt.Scale(zero=False)),
+        tooltip=[alt.Tooltip("Week:T", format="%b %d"), "Value:Q"],
+    )
+    last = alt.Chart(df.tail(1)).mark_point(size=220, color=RED, filled=True).encode(x="Week:T", y="Value:Q")
+    return (area + line + last).properties(height=300)
+
+
+def readable_weekly(site, dept) -> pd.DataFrame:
+    w = kpis.weekly_kpis(data, site, dept)
+    return pd.DataFrame({
+        "Week of": pd.to_datetime(w["week_start"]).dt.strftime("%b %d"),
+        "Completed visits": w["completed_visits"],
+        "No-show rate": (100 * w["no_show_rate"]).round(1).astype(str) + "%",
+        "Slot utilization": (100 * w["slot_utilization"]).round(1).astype(str) + "%",
+        "New-patient lead time (days)": w["new_patient_lead_time"].round(1),
+        "Available slots": w["available_slots"],
+        "New-patient slots": w["new_patient_slots"],
+        "No-shows": w["no_shows"],
+        "Cancelled": w["cancelled"],
+    })
 
 
 # ---------------------------------------------------------------------------
 # Page: Dashboard
 # ---------------------------------------------------------------------------
 def page_dashboard() -> None:
-    st.title("Operations Dashboard")
-    st.caption("Weekly KPIs for a fictional tech-enabled outpatient network · last week vs prior week")
+    hero("ClinicOps Decision Agent",
+         "Find what changed, understand why, and decide what to do first, for a fictional "
+         "tech-enabled outpatient network.")
 
     f1, f2 = st.columns(2)
     site = f1.selectbox("Site", ["All sites"] + cfg.SITES)
@@ -183,50 +293,143 @@ def page_dashboard() -> None:
     dept = None if dept == "All departments" else dept
     kpi_cards(site, dept)
 
-    st.subheader("Flagged this week")
-    st.caption("Rule-based: meaningful week-over-week changes in the unfavorable direction, "
-               "ranked by size of change vs the baseline (weeks 1–10).")
-    scan = tools.scan_anomalies(data)["anomalies"]
-    if not scan:
-        st.success("No meaningful negative changes last week.")
-    grouped: dict[tuple, list] = {}
-    for a in scan:
-        grouped.setdefault((a["site"], a["department"]), []).append(a)
-    for (s, d), items in grouped.items():
-        with st.container(border=True):
-            left, b1, b2 = st.columns([6, 1.3, 1.6])
-            details = " · ".join(
-                f"{a['kpi_label']}: {a['prior_week']} → {a['last_week']}{'%' if a['unit'] == '%' else ' ' + a['unit']}"
-                for a in items
-            )
-            left.markdown(f"**{s} / {d}**  \n{details}")
-            b1.button("Investigate", key=f"inv-{s}-{d}", on_click=go_analyze,
-                      args=(f"Investigate {s} {d}: what changed last week and why?", "investigate", s, d))
-            b2.button("Recommend actions", key=f"dec-{s}-{d}", type="primary", on_click=go_analyze,
-                      args=(f"Recommend operational actions for {s} {d}.", "decide", s, d))
+    left, right = st.columns([1.05, 1])
+    with left:
+        st.subheader("Where things changed")
+        metric_hm = st.selectbox("KPI for the map", list(cfg.KPI_DEFINITIONS),
+                                 format_func=lambda k: cfg.KPI_DEFINITIONS[k]["label"], key="hm_metric")
+        st.altair_chart(heatmap(metric_hm))
+        st.caption("Last week vs prior week. Red = worse, green = better; color saturates at 3× the "
+                   "'meaningful change' threshold.")
+    with right:
+        st.subheader("Flagged this week")
+        scan = cached_scan()
+        if not scan:
+            st.success("No meaningful negative changes last week.")
+        grouped: dict[tuple, list] = {}
+        for a in scan:
+            grouped.setdefault((a["site"], a["department"]), []).append(a)
+        for (s, d), items in grouped.items():
+            sev = max(a["severity"] for a in items)
+            level, color = ("HIGH", RED) if sev >= 1 else (("MEDIUM", AMBER) if sev >= 0.3 else ("LOW", SLATE))
+            with st.container(border=True):
+                details = "<br>".join(f"{a['kpi_label']}: <b>{_fmt_change(a)}</b>" for a in items)
+                st.markdown(
+                    f"<span class='sev' style='background:{color}'>{level}</span>"
+                    f"<span class='seg-title'>{s} / {d}</span><div class='kpi-change'>{details}</div>",
+                    unsafe_allow_html=True,
+                )
+                b1, b2 = st.columns(2)
+                b1.button("Investigate", key=f"inv-{s}-{d}", on_click=go_analyze, width="stretch",
+                          args=(f"Investigate {s} {d}: what changed last week and why?", "investigate", s, d))
+                b2.button("Recommend actions", key=f"dec-{s}-{d}", type="primary", on_click=go_analyze,
+                          width="stretch", args=(f"Recommend operational actions for {s} {d}.", "decide", s, d))
+        st.caption("Rule-based scan: meaningful week-over-week changes in the unfavorable direction, "
+                   "ranked by size of change vs the baseline (weeks 1–10).")
 
     st.subheader("Weekly trend")
     metric = st.selectbox("KPI", list(cfg.KPI_DEFINITIONS),
-                          format_func=lambda k: cfg.KPI_DEFINITIONS[k]["label"])
-    weekly = kpis.weekly_kpis(data, site, dept)
-    series = weekly.set_index("week_start")[[metric]].copy()
-    if cfg.KPI_DEFINITIONS[metric]["kind"] == "rate":
-        series[metric] = series[metric] * 100
-    series.columns = [cfg.KPI_DEFINITIONS[metric]["label"] + (" (%)" if cfg.KPI_DEFINITIONS[metric]["kind"] == "rate" else "")]
-    st.line_chart(series)
+                          format_func=lambda k: cfg.KPI_DEFINITIONS[k]["label"], key="trend_metric")
+    st.altair_chart(trend_chart(metric, site, dept))
+    st.caption(f"{_seg_label(site, dept)} · shaded band = normal range (baseline mean ± 2 SD, weeks 1–10) · "
+               "red dot = last week")
     with st.expander("Weekly KPI table"):
-        st.dataframe(weekly, hide_index=True, width="stretch")
+        st.dataframe(readable_weekly(site, dept), hide_index=True, width="stretch")
 
 
 # ---------------------------------------------------------------------------
 # Page: AI Operations Analyst
 # ---------------------------------------------------------------------------
-def page_analyst() -> None:
-    st.title("AI Operations Analyst")
-    st.caption("Ask about visits, no-shows, utilization or new-patient access. "
-               "Numbers come from Python tools; the AI selects tools and explains the evidence.")
+GRAPH_NODES = {
+    "route": "Route\\n(rules + guardrail)", "refuse": "Refuse\\n(guardrail)", "clarify": "Clarify",
+    "lookup": "Lookup\\n(KPI tools)", "triage": "Triage\\n(anomaly scan)",
+    "agent": "Agent\\n(LLM selects tools)", "tools": "Tools\\n(Python analytics)",
+    "ensure_evidence": "Ensure evidence\\n(fallback if needed)", "decide_plan": "Diagnose → simulate\\n(Python)",
+    "compose": "Compose brief", "validate": "Validate\\nnumbers + evidence IDs",
+}
+GRAPH_EDGES = [("route", "refuse"), ("route", "clarify"), ("route", "lookup"), ("route", "triage"),
+               ("route", "agent"), ("route", "decide_plan"), ("agent", "tools"), ("tools", "agent"),
+               ("agent", "ensure_evidence"), ("ensure_evidence", "compose"), ("decide_plan", "compose"),
+               ("lookup", "validate"), ("triage", "validate"), ("compose", "validate"), ("validate", "compose")]
 
-    st.markdown("**Try an example**")
+
+def workflow_dot(trace: list[dict]) -> str:
+    """Graphviz source of the LangGraph workflow with this run's path highlighted."""
+    mapping = {"plan_and_simulate": "decide_plan"}
+    path = [mapping.get(t["step"], t["step"]) for t in trace if mapping.get(t["step"], t["step"]) in GRAPH_NODES]
+    visited, taken = set(path), set(zip(path, path[1:]))
+    lines = ['digraph G {', 'rankdir=LR; bgcolor="transparent"; nodesep=0.25; ranksep=0.45;',
+             'node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, margin="0.15,0.06"];',
+             'edge [arrowsize=0.6];']
+    for node, label in GRAPH_NODES.items():
+        if node in visited:
+            lines.append(f'{node} [label="{label}", fillcolor="{TEAL}", fontcolor="white", color="{TEAL}"];')
+        else:
+            lines.append(f'{node} [label="{label}", fillcolor="#F1F5F9", fontcolor="#94A3B8", color="#E2E8F0"];')
+    for a, b in GRAPH_EDGES:
+        extra = ', constraint=false, label="retry", fontsize=9, fontcolor="#94A3B8"' if (a, b) == ("validate", "compose") else ""
+        if (a, b) in taken:
+            lines.append(f'{a} -> {b} [color="{TEAL}", penwidth=2.4{extra}];')
+        else:
+            lines.append(f'{a} -> {b} [color="#CBD5E1", style=dashed{extra}];')
+    lines.append("}")
+    return "\n".join(lines)
+
+
+def brief_markdown(result: dict) -> str:
+    v = result.get("validation") or {}
+    seg = _seg_label(result.get("site"), result.get("department"))
+    lines = [
+        "# ClinicOps Decision Brief",
+        f"_Generated {result.get('asked_at', '')} · synthetic data · educational demo_",
+        "",
+        f"**Question:** {result['question']}",
+        f"**Segment:** {seg}",
+        f"**Route:** {result.get('intent')} · **Answer source:** {result.get('answer_source')} · "
+        f"**Engine:** {result.get('engine', '')}",
+        "",
+        result.get("answer", ""),
+        "",
+        f"**Evidence check:** {'passed' if v.get('passed') else 'see warnings'} "
+        f"({v.get('checked_numbers', 0)} numbers checked)",
+    ]
+    for d in ss.decisions:
+        if d["segment"] == seg:
+            lines.append(f"\n**Manager decision ({d['time']}):** {d['option']}. Note: {d['note'] or '-'}")
+    lines.append("\n## Evidence appendix\n```json\n"
+                 + json.dumps(result.get("evidence", []), indent=2, default=str) + "\n```")
+    return "\n".join(lines)
+
+
+def options_chart(plan: dict):
+    primary = plan["primary_driver"]["driver"]
+    rows = []
+    for o in plan["options"]:
+        if primary == "new_patient_access":
+            effect, axis = -o["impact"]["lead_time_change_days"], "Lead-time reduction (days)"
+        else:
+            effect, axis = o["impact"]["visits_recovered"], "Visits recovered per week"
+        rows.append({"Option": o["option"], "Effect": effect, "NetUSD": o["financials"]["net_impact_per_week"]})
+    df = pd.DataFrame(rows)
+    effect = alt.Chart(df).mark_bar(cornerRadiusEnd=4, color=TEAL).encode(
+        x=alt.X("Effect:Q", title=axis), y=alt.Y("Option:N", sort="-x", title=None),
+        tooltip=["Option", "Effect"],
+    ).properties(height=150, title="Projected operational effect")
+    money = alt.Chart(df).mark_bar(cornerRadiusEnd=4).encode(
+        x=alt.X("NetUSD:Q", title="Net impact per week ($, illustrative)"),
+        y=alt.Y("Option:N", sort="-x", title=None),
+        color=alt.condition("datum.NetUSD >= 0", alt.value(TEAL), alt.value(RED)),
+        tooltip=["Option", alt.Tooltip("NetUSD:Q", title="Net $/week", format=",.0f")],
+    ).properties(height=150, title="Estimated net impact (illustrative $)")
+    return effect, money
+
+
+def page_analyst() -> None:
+    hero("AI Operations Analyst",
+         "Ask a question or use a Dashboard button. Python tools compute every number; the AI chooses "
+         "tools and explains the evidence; you make the decision.")
+
+    st.markdown("<div class='section-label'>Try an example</div>", unsafe_allow_html=True)
     cols = st.columns(2)
     for i, q in enumerate(EXAMPLES):
         cols[i % 2].button(q, key=f"ex-{q}", on_click=go_analyze, args=(q,), width="stretch")
@@ -247,69 +450,75 @@ def page_analyst() -> None:
 
     st.divider()
     seg = _seg_label(res.get("site"), res.get("department"))
-    st.markdown(f"**Question:** {res['question']}")
-    chips = [f"Route: `{res.get('intent')}`", f"Segment: `{seg}`"]
-    if res.get("path"):
-        chips.append(f"Evidence path: `{res['path']}`")
-    if res.get("answer_source"):
-        chips.append(f"Written by: `{res['answer_source']}`")
-    if res.get("engine"):
-        chips.append(f"Engine: `{res['engine']}`")
-    st.caption(" · ".join(chips))
-    if res.get("route_note"):
-        st.caption(res["route_note"])
-
-    with st.container(border=True):
-        st.markdown(res.get("answer", ""))
-
-    v = res.get("validation")
-    if v:
-        if v["passed"]:
-            st.success(f"Evidence check passed: {v['checked_numbers']} numbers traced to tool outputs; "
-                       f"cites {', '.join(v['cited_evidence_ids'])}.")
-        else:
-            st.warning("Evidence check warnings: "
-                       f"unsupported numbers {v['unsupported_numbers'] or 'none'}; "
-                       f"unknown evidence IDs {v['unknown_evidence_ids'] or 'none'}; "
-                       f"citations present: {v['has_citations']}.")
-    if res.get("llm_error"):
-        st.caption(f"LLM note: {res['llm_error']}")
+    main, side = st.columns([2.1, 1])
+    with main:
+        st.markdown(md_safe(f"**Question:** {res['question']}"))
+        with st.container(border=True):
+            st.markdown(md_safe(res.get("answer", "")))
+    with side:
+        st.markdown("<div class='section-label'>At a glance</div>", unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown(f"**Route:** `{res.get('intent')}`  \n**Segment:** {seg}  \n"
+                        f"**Engine:** {res.get('engine', '')}  \n**Evidence path:** `{res.get('path', '-')}`  \n"
+                        f"**Written by:** `{res.get('answer_source', '-')}`  \n"
+                        f"**Tool outputs:** {len(res.get('evidence', []))}")
+        v = res.get("validation")
+        if v:
+            if v["passed"]:
+                st.success(f"Evidence check passed: {v['checked_numbers']} numbers traced to tool outputs.")
+            else:
+                st.warning("Evidence check warnings: "
+                           f"unsupported numbers {v['unsupported_numbers'] or 'none'}; "
+                           f"unknown evidence IDs {v['unknown_evidence_ids'] or 'none'}; "
+                           f"citations present: {v['has_citations']}.")
+        if res.get("route_note"):
+            st.caption(res["route_note"])
+        if res.get("llm_error"):
+            st.caption(f"LLM note: {res['llm_error']}")
+        st.download_button("Download brief (.md)", brief_markdown(res),
+                           file_name=f"clinicops_brief_{(res.get('site') or 'network').replace(' ', '')}.md",
+                           mime="text/markdown")
 
     plan = res.get("plan")
     if res.get("intent") == "decide" and plan and plan.get("options"):
-        st.subheader("Options (simulated in Python)")
+        st.subheader("Options compared (simulated in Python)")
+        c1, c2 = st.columns(2)
+        effect_chart, money_chart = options_chart(plan)
+        c1.altair_chart(effect_chart)
+        c2.altair_chart(money_chart)
         rows = [{
             "Option": o["option"],
             "Completed visits (proj.)": o["projected"]["completed_visits"],
             "Visits recovered": o["impact"]["visits_recovered"],
             "New-pt lead time (proj., days)": o["projected"]["new_patient_lead_time_days"],
-            "Extra provider sessions": o["impact"]["extra_provider_sessions"],
-            "Return slots lost": o["impact"]["return_visit_slots_lost"],
-            "Cost / trade-off": o["cost_note"],
+            "Revenue recovered": _money(o["financials"]["revenue_recovered_per_week"]),
+            "Direct cost": _money(o["financials"]["direct_cost_per_week"]),
+            "Net impact / week": _money(o["financials"]["net_impact_per_week"]),
+            "Trade-off": o["cost_note"],
             "Evidence": o["evidence_id"],
         } for o in plan["options"]]
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        st.caption(cfg.FINANCE["label"] + " Adjust them on the What-if Simulator page.")
 
         with st.container(border=True):
-            st.markdown("**Manager decision** (human-in-the-loop)")
+            st.markdown("**Manager decision** (human-in-the-loop): the AI recommends, you decide.")
             rid = f"{res.get('site')}-{res.get('department')}-{res.get('asked_at')}"  # fresh widgets per result
             choice = st.radio("Choose an option", [o["option"] for o in plan["options"]] + ["Defer / need more information"],
                               key=f"decision_choice-{rid}")
-            note = st.text_input("Note (optional)", key=f"decision_note-{rid}")
+            note = st.text_input("Note (owner, timing, follow-up)", key=f"decision_note-{rid}")
             if st.button("Record decision", key=f"record-{rid}"):
                 ss.decisions.append({"time": datetime.now().strftime("%Y-%m-%d %H:%M"), "segment": seg,
                                      "option": choice, "note": note})
-                st.success("Decision recorded and added to the downloadable brief.")
+                st.success("Decision recorded. It appears in the downloadable brief and the Weekly Review.")
 
-    st.download_button("Download brief (.md)", brief_markdown(res),
-                       file_name=f"clinicops_brief_{(res.get('site') or 'network').replace(' ', '')}.md",
-                       mime="text/markdown")
-
+    with st.expander("How the agent worked on this question", expanded=True):
+        st.graphviz_chart(workflow_dot(res.get("trace", [])))
+        st.caption("Teal = steps this run actually executed. Dashed = paths not taken.")
     with st.expander(f"Evidence ({len(res.get('evidence', []))} tool outputs)"):
         for item in res.get("evidence", []):
             st.markdown(f"**[{item['evidence_id']}] {item['tool']}** · args: `{item.get('args')}`")
             st.json({k: v for k, v in item.items() if k not in ("evidence_id", "tool", "args", "inputs")}, expanded=False)
-    with st.expander("Agent trace"):
+    with st.expander("Agent trace (step log)"):
         st.dataframe(pd.DataFrame([{"step": t["step"], "detail": str(t["detail"])} for t in res.get("trace", [])]),
                      hide_index=True, width="stretch")
 
@@ -318,8 +527,8 @@ def page_analyst() -> None:
 # Page: What-if Simulator
 # ---------------------------------------------------------------------------
 def page_simulator() -> None:
-    st.title("What-if Simulator")
-    st.caption("Deterministic planning estimate (no AI): what would last week have looked like with these levers?")
+    hero("What-if Simulator",
+         "Deterministic planning estimate (no AI): what would last week have looked like with these levers?")
 
     c1, c2 = st.columns(2)
     site = c1.selectbox("Site", cfg.SITES, index=1)
@@ -327,7 +536,7 @@ def page_simulator() -> None:
     cur = kpis.compute_kpis(data, cfg.LAST_WEEK_START, site, dept)
     state = simulator.state_from_kpis(cur, tools.baseline_kpis(data, site, dept))
 
-    st.markdown("**Levers**")
+    st.markdown("<div class='section-label'>Levers</div>", unsafe_allow_html=True)
     l1, l2, l3 = st.columns(3)
     add_slots = l1.slider("Extra provider slots / week", 0, 120, 0, step=simulator.SLOTS_PER_SESSION,
                           help=f"{simulator.SLOTS_PER_SESSION} slots = one half-day session")
@@ -337,12 +546,24 @@ def page_simulator() -> None:
     current_ns = round(100 * state.no_show_rate * 2) / 2
     ns = l2.slider("No-show rate after intervention (%)", 0.0, 40.0, float(current_ns), step=0.5)
     overbook = l3.slider("Overbooking (% of capacity)", 0, 20, 0)
+    staff_hours = l3.slider("Extra staff hours / week", 0, 40, 0)
+
+    fin = cfg.FINANCE
+    with st.expander("Financial assumptions (illustrative, adjustable)"):
+        f1, f2, f3 = st.columns(3)
+        rpv = f1.number_input("Revenue per completed visit ($)", 50, 600,
+                              int(fin["revenue_per_visit"].get(dept, fin["default_revenue_per_visit"])), step=5)
+        session_cost = f2.number_input("Cost per provider session ($)", 200, 5000, int(fin["provider_session_cost"]), step=50)
+        hour_cost = f3.number_input("Cost per staff hour ($)", 10, 200, int(fin["staff_hour_cost"]), step=1)
+        st.caption(fin["label"])
 
     sim = simulator.simulate(
         state, add_slots=add_slots, add_new_slots=add_new, shift_to_new=shift,
         no_show_target=None if ns == current_ns else ns / 100, overbook_pct=overbook / 100,
+        staff_hours=staff_hours, revenue_per_visit=rpv, provider_session_cost=session_cost,
+        staff_hour_cost=hour_cost,
     )
-    cur_d, proj = sim["current"], sim["projected"]
+    cur_d, proj, money = sim["current"], sim["projected"], sim["financials"]
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Completed visits", proj["completed_visits"], f"{proj['completed_visits'] - cur_d['completed_visits']:+}", border=True)
     m2.metric("No-show rate", f"{proj['no_show_rate_pct']}%",
@@ -353,48 +574,99 @@ def page_simulator() -> None:
               f"{proj['new_patient_lead_time_days'] - cur_d['new_patient_lead_time_days']:+.1f} days",
               delta_color="inverse", border=True)
 
+    g1, g2 = st.columns(2)
+    comp = pd.DataFrame([
+        {"Scenario": "Last week (actual)", "Metric": "Completed visits", "Value": cur_d["completed_visits"]},
+        {"Scenario": "With levers", "Metric": "Completed visits", "Value": proj["completed_visits"]},
+        {"Scenario": "Last week (actual)", "Metric": "New-patient lead time (days)", "Value": cur_d["new_patient_lead_time_days"]},
+        {"Scenario": "With levers", "Metric": "New-patient lead time (days)", "Value": proj["new_patient_lead_time_days"]},
+    ])
+    for col, metric in ((g1, "Completed visits"), (g2, "New-patient lead time (days)")):
+        chart = alt.Chart(comp[comp["Metric"] == metric]).mark_bar(cornerRadiusEnd=4).encode(
+            x=alt.X("Value:Q", title=metric), y=alt.Y("Scenario:N", title=None, sort=None),
+            color=alt.Color("Scenario:N", legend=None,
+                            scale=alt.Scale(domain=["Last week (actual)", "With levers"], range=["#94A3B8", TEAL])),
+            tooltip=["Scenario", "Value"],
+        ).properties(height=130)
+        col.altair_chart(chart)
+
+    d1, d2, d3 = st.columns(3)
+    d1.metric("Revenue recovered / week", _money(money["revenue_recovered_per_week"]), border=True)
+    d2.metric("Direct cost / week", _money(money["direct_cost_per_week"]), border=True)
+    d3.metric("Net impact / week", _money(money["net_impact_per_week"]), border=True)
+
     i = sim["impact"]
-    st.markdown(
-        f"**Cost & trade-offs:** {i['extra_provider_sessions']} extra provider sessions · "
-        f"{i['return_visit_slots_lost']} return-visit slots converted · "
-        f"expected overflow {i['expected_overflow_patients']} patients"
-    )
+    st.markdown(f"**Trade-offs:** {i['extra_provider_sessions']} extra provider sessions · "
+                f"{i['return_visit_slots_lost']} return-visit slots converted · "
+                f"expected overflow {i['expected_overflow_patients']} patients")
     with st.expander("Assumptions"):
         for a in sim["assumptions"]:
-            st.markdown(f"- {a}")
+            st.markdown(md_safe(f"- {a}"))
+
+
+# ---------------------------------------------------------------------------
+# Page: Weekly Review
+# ---------------------------------------------------------------------------
+def preview_markdown(md: str) -> str:
+    """In-page preview: drop the H1 title (the hero already shows it) and shrink headings."""
+    out = []
+    for line in md.splitlines():
+        if line.startswith("# "):
+            continue
+        if line.startswith("### "):
+            line = "##### " + line[4:]
+        elif line.startswith("## "):
+            line = "#### " + line[3:]
+        out.append(line)
+    return "\n".join(out)
+
+
+def page_weekly_review() -> None:
+    hero("Weekly Operations Review",
+         "A one-page, network-wide summary for the weekly ops meeting: what changed, likely drivers, "
+         "simulated options and recorded decisions.")
+    review = report.build_weekly_review(data, ss.decisions)
+    d1, d2, _ = st.columns([1, 1, 2])
+    d1.download_button("Download (HTML, print to PDF)", report.render_html(review),
+                       file_name="clinicops_weekly_review.html", mime="text/html", type="primary")
+    d2.download_button("Download (Markdown)", report.render_markdown(review),
+                       file_name="clinicops_weekly_review.md", mime="text/markdown")
+    st.caption("Built deterministically from the anomaly scan, rule-based diagnosis and simulator, so it is "
+               "instant and reproducible. Decisions recorded on the AI Analyst page are included.")
+    with st.container(border=True):
+        st.markdown(md_safe(preview_markdown(report.render_markdown(review))))
 
 
 # ---------------------------------------------------------------------------
 # Page: About
 # ---------------------------------------------------------------------------
 def page_about() -> None:
-    st.title("About & Method")
+    hero("About & Method",
+         "How ClinicOps Decision Agent works, what it measures, and how it was evaluated.")
+    st.subheader("Business problem")
     st.markdown(
-        "**ClinicOps Decision Agent** helps an outpatient operations manager answer three questions: "
-        "*what changed, why, and what should we do first?* It is a CIS 438 Agentic AI Applications capstone."
+        "Outpatient operations managers must answer three questions every week: **what changed, why, and "
+        "what should we do first?** Network totals hide clinic-level problems, and capacity loss, no-shows "
+        "and access bottlenecks look alike on a dashboard but need different fixes."
     )
     st.subheader("Architecture")
-    st.code(
-        "question / UI action\n"
-        "  -> route (rules + clinical guardrail)\n"
-        "     -> lookup | triage            (Python tools)\n"
-        "     -> investigate: agent <-> tools (LLM chooses tools)  -> ensure_evidence\n"
-        "     -> decide: diagnose -> playbook -> simulate options (Python)\n"
-        "  -> compose (LLM writes brief; template fallback)\n"
-        "  -> validate (numbers traced to evidence; one retry)",
-        language="text",
-    )
+    st.graphviz_chart(workflow_dot([{"step": s} for s in ("route", "agent", "tools", "agent", "ensure_evidence",
+                                                          "compose", "validate")]))
+    st.caption("Highlighted: the investigate path. Decide uses diagnose → simulate (Python) → compose → validate.")
     st.markdown(
-        "- **Python computes, the LLM explains.** KPIs, comparisons and simulations are computed in code.\n"
-        "- **Deterministic routing.** Early tests showed the course model is reliable at tool calling but "
+        "- **Python computes, the LLM explains.** KPIs, comparisons and simulations are computed in code; "
+        "a validator checks that every number in an answer appears in a tool output.\n"
+        "- **Tested before trusted.** Smoke tests showed the course model is reliable at tool calling but "
         "not at intent classification, so routing uses UI actions and rules.\n"
         "- **Clinical guardrail** before any LLM call.\n"
+        "- **Graceful degradation:** without a model, the same graph runs with template answers.\n"
         "- **Human-in-the-loop:** the manager records the final decision."
     )
     st.subheader("KPI definitions")
     st.dataframe(pd.DataFrame([{"KPI": v["label"], "Definition": v["definition"]}
                                for v in cfg.KPI_DEFINITIONS.values()]), hide_index=True, width="stretch")
-    st.caption("Meaningful change: counts/days ≥ 10% relative; rates ≥ 3 percentage points.")
+    st.caption("Meaningful change: counts/days ≥ 10% relative; rates ≥ 3 percentage points. "
+               + cfg.FINANCE["label"])
 
     st.subheader("Evaluation")
     summary_path = ROOT / "eval" / "results" / "summary.json"
@@ -408,9 +680,8 @@ def page_about() -> None:
                        "not a measure of the AI agent.")
     else:
         st.info("Run `python eval/run_eval.py --mode llm` on SimonBB to generate evaluation results.")
-    st.caption("All data is synthetic. Results describe performance on planted test scenarios, "
-               "not real-world impact.")
+    st.caption("All data is synthetic. Results describe performance on planted test scenarios, not real-world impact.")
 
 
-{"Dashboard": page_dashboard, "AI Operations Analyst": page_analyst,
- "What-if Simulator": page_simulator, "About & Method": page_about}[ss.page]()
+{"Dashboard": page_dashboard, "AI Operations Analyst": page_analyst, "What-if Simulator": page_simulator,
+ "Weekly Review": page_weekly_review, "About & Method": page_about}[ss.page]()

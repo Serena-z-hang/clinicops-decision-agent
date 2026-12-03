@@ -36,6 +36,7 @@
 | `decision.py` | 规则诊断 + 干预方案 playbook | 选方案属于分类问题，交给透明的规则 |
 | `simulator.py` | What-if 模拟器 | 是规划估算，不是预测；所有假设都展示出来 |
 | `brief.py` | LLM 提示词 + 模板答案 | 模型挂了也能出结果 |
+| `report.py` | 一键生成 Weekly Operations Review | 对应医院真实的每周运营例会 |
 | `validate.py` | 数字和证据编号的校验 | 防止模型编造数字 |
 | `pipeline.py` | 各节点的逻辑（不依赖 LangGraph） | 方便单元测试 |
 | `graph.py` | LangGraph 连线 + LLM 工具调用循环 | 用到 State、Nodes、条件边、ReAct 和校验重试循环 |
@@ -98,6 +99,7 @@
 - Designed a LangGraph workflow combining rule-based routing with a clinical guardrail, LLM tool calling across 6 analytical tools, deterministic plan-and-simulate for recommendations, and an evidence validator that triggers a rewrite when numbers cannot be traced to tool outputs
 - Built a known-answer evaluation set of 16 questions across planted scenarios (capacity loss, no-show spike, new-patient access bottleneck, control with a distractor event); the agent passed [X/16] on route, segment, expected findings, forbidden claims and evidence checks
 - Moved intent routing from the LLM to rules after smoke tests showed the course model was reliable at tool calling but not at classification
+- Translated operational options into estimated weekly net impact using adjustable, clearly labeled financial assumptions, and generated a one-click Weekly Operations Review for managers
 
 **注意：** `--mode rules` 全部通过只是自检，因为模板和答案用的是同一套规则，不能写成成果。只报告 `--mode llm` 的结果。
 

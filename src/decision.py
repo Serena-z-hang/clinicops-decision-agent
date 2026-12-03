@@ -103,7 +103,8 @@ def candidate_options(driver: dict, data: dict, site: str, department: str) -> l
              "levers": {"no_show_target": base_rate},
              "cost_note": "Depends on vendor/IT fix; no clinical capacity needed"},
             {"name": "Manual reminder calls until the system is fixed",
-             "levers": {"no_show_target": current_rate - 0.5 * (current_rate - base_rate)},
+             "levers": {"no_show_target": current_rate - 0.5 * (current_rate - base_rate),
+                        "staff_hours": calls_hours},
              "cost_note": f"About {calls_hours} staff hours per week (assumes calls close half the gap)"},
             {"name": "Targeted overbooking (10% of capacity)",
              "levers": {"overbook_pct": 0.10},
@@ -131,12 +132,21 @@ def plan_and_simulate(data: dict, store: EvidenceStore, site: str, department: s
     Every simulation is registered as evidence so the brief can cite it.
     """
     drivers = diagnose(data, site, department)
-    diag_record = store.add("diagnose", {"site": site, "department": department}, {"drivers": drivers})
+    cur = kpis.compute_kpis(data, cfg.LAST_WEEK_START, site, department)
+    pri = kpis.compute_kpis(data, cfg.PRIOR_WEEK_START, site, department)
+    visits_lost = max(0, pri["completed_visits"] - cur["completed_visits"])
+    rpv = cfg.FINANCE["revenue_per_visit"].get(department, cfg.FINANCE["default_revenue_per_visit"])
+    diag_record = store.add("diagnose", {"site": site, "department": department}, {
+        "drivers": drivers,
+        "visits_lost_vs_prior_week": visits_lost,
+        "revenue_at_risk_per_week": visits_lost * rpv,
+        "revenue_per_visit_assumption": rpv,
+        "finance_note": cfg.FINANCE["label"],
+    })
     if not drivers:
         return {"diagnosis": diag_record, "primary_driver": None, "options": []}
 
     primary = drivers[0]
-    cur = kpis.compute_kpis(data, cfg.LAST_WEEK_START, site, department)
     state = state_from_kpis(cur, baseline_kpis(data, site, department))
 
     options = []

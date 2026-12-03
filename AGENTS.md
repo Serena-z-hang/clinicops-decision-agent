@@ -43,7 +43,9 @@ All data is **100% synthetic**. No real patients, no PHI, no employer data.
 5. **Language discipline.** Findings are labeled `Observed` (data fact) or
    `Likely driver` (supported by co-occurring evidence). Never claim a confirmed
    causal relationship.
-6. **No unnecessary complexity.** No multi-agent / supervisor patterns, no RAG,
+6. **Dollar figures are illustrative.** They come from `config.FINANCE` and must always be
+   labeled as illustrative assumptions, never as real financial results.
+7. **No unnecessary complexity.** No multi-agent / supervisor patterns, no RAG,
    no MCP unless explicitly requested.
 
 ## KPI definitions (single source of truth: `src/config.py`)
@@ -77,6 +79,7 @@ src/decision.py           rule-based diagnosis + intervention playbook
 src/router.py             clinical guardrail + rule-based intent routing
 src/brief.py              LLM prompts + deterministic answer templates
 src/validate.py           evidence validator (numbers and evidence IDs)
+src/report.py             Weekly Operations Review (deterministic, Markdown + HTML)
 src/pipeline.py           node logic (LangGraph-independent, unit-tested)
 src/graph.py              LangGraph wiring + LLM tool-calling loop
 scripts/generate_data.py  writes data/*.csv and data/answer_key.json

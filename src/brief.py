@@ -43,6 +43,7 @@ STRICT RULES
 - Never claim a confirmed causal relationship. Say "coincides with" or "is consistent with".
 - If a KPI did not change meaningfully, say so. Do not invent problems.
 - Operations only. Never give clinical or medical advice.
+- Dollar figures are illustrative assumptions; say so when you use them.
 - Keep it under 250 words. Use Markdown headings exactly as in the format."""
 
 INVESTIGATE_FORMAT = """FORMAT
@@ -61,7 +62,7 @@ DECIDE_FORMAT = """FORMAT
 ### Situation
 (1-2 sentences: what changed and the likely driver, cite)
 ### Options Compared
-(one bullet per option: name, projected impact, cost/trade-off, cite its evidence ID)
+(one bullet per option: name, projected impact, estimated net impact per week from "financials", trade-off, cite its evidence ID)
 ### Highest Projected Impact
 (name the option ranked first by projected impact and the main trade-off; state that the manager makes the final decision)
 ### Assumptions & Limits
@@ -181,7 +182,10 @@ def template_decide(site: str, department: str, plan: dict, evidence: list[dict]
         "### Situation",
         f"At {site} / {department}, the likely driver is **{primary['label'].lower()}**: "
         + DRIVER_SENTENCES[primary["driver"]].format(**primary)
-        + f" [{diag['evidence_id']}].",
+        + f" [{diag['evidence_id']}]."
+        + (f" About {diag['visits_lost_vs_prior_week']} fewer visits than the prior week, roughly "
+           f"{_money(diag['revenue_at_risk_per_week'])} of weekly visit revenue at risk "
+           f"(illustrative assumptions) [{diag['evidence_id']}]." if diag.get("visits_lost_vs_prior_week") else ""),
         "\n### Options Compared",
     ]
     for o in plan["options"]:
@@ -190,7 +194,10 @@ def template_decide(site: str, department: str, plan: dict, evidence: list[dict]
             effect = f"new-patient lead time {o['current']['new_patient_lead_time_days']} -> {o['projected']['new_patient_lead_time_days']} days"
         else:
             effect = f"completed visits {o['current']['completed_visits']} -> {o['projected']['completed_visits']} ({imp['visits_recovered']:+} visits)"
-        lines.append(f"- **{o['option']}**: {effect}. Cost/trade-off: {o['cost_note']} [{o['evidence_id']}]")
+        f = o["financials"]
+        money = (f"est. net impact {_money(f['net_impact_per_week'])}/week "
+                 f"(revenue {_money(f['revenue_recovered_per_week'])}, cost {_money(f['direct_cost_per_week'])})")
+        lines.append(f"- **{o['option']}**: {effect}; {money}. Trade-off: {o['cost_note']} [{o['evidence_id']}]")
     top = plan["options"][0]
     # assumptions: [0] estimate, [1] fill rate, [2] cancellations, [3] lead time
     pick = {"capacity_reduction": 1, "no_show_spike": 2, "new_patient_access": 3}[primary["driver"]]
@@ -201,10 +208,16 @@ def template_decide(site: str, department: str, plan: dict, evidence: list[dict]
         "\n### Assumptions & Limits",
         f"- {top['assumptions'][0]}",
         f"- {top['assumptions'][pick]}",
+        f"- {top['assumptions'][-1]}",
         "\n### Data Evidence",
     ]
     lines += [f"- [{e['evidence_id']}] {e['tool']}" for e in evidence]
     return "\n".join(lines)
+
+
+def _money(x: float) -> str:
+    """$1,234 / -$1,234 (ASCII minus so the validator reads the number)."""
+    return f"-${abs(round(x)):,}" if x < 0 else f"${round(x):,}"
 
 
 def template_lookup(record: dict, metric: str | None) -> str:
@@ -238,8 +251,11 @@ def template_triage(record: dict) -> str:
     for i, (seg, items) in enumerate(segments.items(), 1):
         parts = []
         for a in items:
-            unit = "%" if a["unit"] == "%" else f" {a['unit']}"
-            parts.append(f"{a['kpi_label']} {a['prior_week']} -> {a['last_week']}{unit} "
+            if a["unit"] == "%":
+                change = f"{a['prior_week']}% -> {a['last_week']}%"
+            else:
+                change = f"{a['prior_week']} -> {a['last_week']} {a['unit']}"
+            parts.append(f"{a['kpi_label']} {change} "
                          f"({a['change_vs_baseline_pct']:+}% vs baseline)")
         lines.append(f"{i}. **{seg}**: " + "; ".join(parts))
     top = anomalies[0]

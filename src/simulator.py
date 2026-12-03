@@ -18,6 +18,8 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
+from src import config as cfg
+
 SLOTS_PER_SESSION = 8  # one half-day provider session
 
 
@@ -78,8 +80,16 @@ def simulate(
     shift_to_new: int = 0,
     no_show_target: float | None = None,
     overbook_pct: float = 0.0,
+    staff_hours: float = 0.0,
+    revenue_per_visit: float | None = None,
+    provider_session_cost: float | None = None,
+    staff_hour_cost: float | None = None,
 ) -> dict:
-    """Project last week's KPIs under the given levers."""
+    """Project last week's KPIs under the given levers.
+
+    staff_hours: extra staff time the intervention needs per week (e.g., manual calls).
+    The three money arguments default to the illustrative values in config.FINANCE.
+    """
     if min(add_slots, add_new_slots, shift_to_new) < 0 or overbook_pct < 0:
         raise ValueError("Levers must be non-negative.")
     return_slots = state.available_slots - state.new_patient_slots
@@ -105,6 +115,13 @@ def simulate(
     else:
         lead_after = state.new_patient_lead_time
 
+    fin = cfg.FINANCE
+    rpv = revenue_per_visit if revenue_per_visit is not None else fin["revenue_per_visit"].get(
+        state.department, fin["default_revenue_per_visit"])
+    session_cost = provider_session_cost if provider_session_cost is not None else fin["provider_session_cost"]
+    hour_cost = staff_hour_cost if staff_hour_cost is not None else fin["staff_hour_cost"]
+    sessions = extra_capacity / SLOTS_PER_SESSION
+
     current = {
         "completed_visits": state.completed,
         "no_show_rate_pct": round(100 * state.no_show_rate, 1),
@@ -117,6 +134,21 @@ def simulate(
         "slot_utilization_pct": round(100 * completed / capacity, 1) if capacity else None,
         "new_patient_lead_time_days": round(lead_after, 1),
     }
+    visits_recovered = projected["completed_visits"] - current["completed_visits"]
+    revenue = round(visits_recovered * rpv)
+    direct_cost = round(sessions * session_cost + staff_hours * hour_cost)
+    financials = {
+        "revenue_recovered_per_week": revenue,
+        "direct_cost_per_week": direct_cost,
+        "net_impact_per_week": revenue - direct_cost,
+        "assumptions": {
+            "revenue_per_visit": rpv,
+            "provider_session_cost": session_cost,
+            "staff_hour_cost": hour_cost,
+            "staff_hours_per_week": round(staff_hours, 1),
+        },
+        "label": fin["label"],
+    }
     return {
         "segment": f"{state.site} / {state.department}",
         "levers": {
@@ -128,8 +160,9 @@ def simulate(
         },
         "current": current,
         "projected": projected,
+        "financials": financials,
         "impact": {
-            "visits_recovered": projected["completed_visits"] - current["completed_visits"],
+            "visits_recovered": visits_recovered,
             "lead_time_change_days": round(projected["new_patient_lead_time_days"] - current["new_patient_lead_time_days"], 1),
             "extra_provider_sessions": round(extra_capacity / SLOTS_PER_SESSION, 1),
             "return_visit_slots_lost": shift_to_new,
@@ -143,6 +176,8 @@ def simulate(
             "slots and cannot fall below the baseline lead time "
             f"({round(state.baseline_new_patient_lead_time, 1)} days).",
             f"One provider session = {SLOTS_PER_SESSION} slots.",
+            f"Dollar figures use illustrative assumptions: ${rpv} revenue per visit, "
+            f"${session_cost} per provider session, ${hour_cost} per staff hour.",
         ],
         "inputs": asdict(state),
     }

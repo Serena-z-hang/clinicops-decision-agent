@@ -1,5 +1,15 @@
 # 开发交接报告：ClinicOps Decision Agent MVP
 
+> **v2.1 修复（根据本地截图）：** 美元金额被 Streamlit 当成数学公式显示的 bug；热力图出现粉紫色和偏蓝的问题（改成 RGB 插值）；周报预览的标题重复且过大；Weekly KPI table 改成易读格式；隐藏右上角的 Deploy 按钮。新增一项界面测试，专门检查美元符号是否转义正确。
+>
+> **v2 更新（2026-12-03 下午）**
+> - 新增**财务影响层**：每个方案显示预计挽回收入、成本、净影响（美元），所用假设均标明为示意，可在 What-if 页调整。
+> - 新增 **Weekly Review 页面**：一键生成网络级周报，可下载 HTML（打印成 PDF）或 Markdown。
+> - **界面升级**：顶部标题横幅、站点 × 科室热力图、按严重程度着色的异常卡片、带正常区间的趋势图、方案对比图表、What-if 前后对比图、**实时工作流图**（高亮本次实际执行的步骤）。
+> - 新增测试 `test_report_finance.py`；`test_app.py` 已加入新页面。
+> - **验证状态**：我这边 44 passed、2 skipped（缺 streamlit 和 langgraph）。工作流图的 DOT 语法已经用 graphviz 渲染验证；周报 HTML 已经用浏览器截图检查过。
+> - **还没验证的**：Altair 图表在真实 Streamlit 里的渲染效果，我这边没有装 altair。**你本地运行 `python -m pytest` 时，`test_app.py` 会检查到**，如果有报错，截图发我。
+
 日期：2026-12-03 · 截止：2026-12-08 13:00 ET（SimonBB 上线）
 
 ---

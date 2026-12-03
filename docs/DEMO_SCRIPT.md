@@ -29,6 +29,9 @@ Scenarios 1–4 once. Results are cached per question, so the live demo responds
 2. **Site 3 / Pediatrics** — New Patient Lead Time 14.0 → 16.0 days
 3. **Site 2 / Pediatrics** — Completed Visits 188 → 127
 
+**Heatmap:** set *KPI for the map* to **No-Show Rate**: Site 1 / Primary Care turns red
+(23.7%, +14.5 pp); every other cell stays neutral.
+
 **Talking point:** "Network totals hide where the problems are. The scan shows three
 different problems in three clinics, and Site 3 Primary Care is not flagged at all."
 
@@ -49,6 +52,10 @@ different problems in three clinics, and Site 3 Primary Care is not flagged at a
 problem. It isn't: capacity and visits fell together. The real issue is one provider out
 for the week, so the decision is about backfill, not efficiency."
 
+**Optional follow-up:** click **Recommend actions** for Site 2. Full backfill recovers **+63
+visits** but has an estimated net impact of **−$605/week** (revenue $10,395 vs cost $11,000,
+illustrative). "The model surfaces a real trade-off instead of saying 'just add capacity'."
+
 ---
 
 ## Scenario 3 — Recommend actions for a no-show spike (Site 1 Primary Care, ~60 s)
@@ -56,15 +63,19 @@ for the week, so the decision is about backfill, not efficiency."
 **Action:** back to **Dashboard**, click **Recommend actions** on *Site 1 / Primary Care*.
 
 **Expected situation:** no-show rate **23.7%** vs baseline **9.0%**; capacity unchanged;
-coincides with `reminder_system_outage` (Nov 23–27).
+31 fewer visits, about **$5,735/week** of visit revenue at risk (illustrative); coincides with
+`reminder_system_outage` (Nov 23–27).
 
 **Expected options (simulated in Python, ranked by projected impact):**
 
-| Option | Completed visits | Cost / trade-off |
-|---|---|---|
-| Restore automated reminders | 158 → **188** (+30) | Depends on vendor/IT fix |
-| Targeted overbooking (10% of capacity) | 158 → **175** (+17) | Crowding risk if more patients show |
-| Manual reminder calls until fixed | 158 → **173** (+15) | ~14.7 staff hours per week |
+| Option | Completed visits | Est. net impact / week | Trade-off |
+|---|---|---|---|
+| Restore automated reminders | 158 → **188** (+30) | **$5,550** | Depends on vendor/IT fix |
+| Targeted overbooking (10% of capacity) | 158 → **175** (+17) | **$3,145** | Crowding risk |
+| Manual reminder calls until fixed | 158 → **173** (+15) | **$2,305** | ~14.7 staff hours/week ($470) |
+
+Point at the **workflow graph** under the brief: the teal path shows route → diagnose →
+simulate → compose → validate.
 
 **Action:** choose an option under **Manager decision**, add a note, click
 **Record decision**, then **Download brief (.md)**.
@@ -101,11 +112,24 @@ baseline **60**; total visits stable (190).
 
 ---
 
+## Scenario 6 — Weekly Operations Review (~20 s)
+
+**Action:** open **Weekly Review**. It lists the three flagged segments with drivers, simulated
+options and dollar impact, the three normal segments, and any decisions you recorded in
+Scenario 3. Click **Download (HTML, print to PDF)**.
+
+**Talking point:** "This is the artifact an operations manager actually brings to the weekly
+meeting, generated in one click and fully reproducible."
+
+---
+
 ## What-if Simulator (optional, ~20 s)
 
 **Action:** open **What-if Simulator** (defaults: Site 2 / Pediatrics).
 Move *Extra provider slots / week* to **80** → completed visits **127 → 190**,
-cost **10 extra provider sessions**. At **40** → **159** visits, 5 sessions.
+cost **10 extra provider sessions**; net impact **−$605/week** with default assumptions.
+At **40** → **159** visits, 5 sessions, **−$220/week**. Open *Financial assumptions* and
+raise revenue per visit to see how the decision changes.
 
 ---
 

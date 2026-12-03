@@ -63,6 +63,19 @@ BASELINE = {
 }
 
 # ---------------------------------------------------------------------------
+# Illustrative financial assumptions (NOT real hospital data). Shown in the UI
+# and adjustable on the What-if page. Used only to translate visits and
+# provider time into a common unit (dollars per week).
+# ---------------------------------------------------------------------------
+FINANCE = {
+    "revenue_per_visit": {"Pediatrics": 165, "Primary Care": 185},  # avg net revenue per completed visit
+    "default_revenue_per_visit": 175,
+    "provider_session_cost": 1100,  # one half-day float-provider session
+    "staff_hour_cost": 32,  # fully loaded front-desk/staff hour
+    "label": "Illustrative assumptions for demonstration only, not real financial data.",
+}
+
+# ---------------------------------------------------------------------------
 # KPI definitions (single source of truth; also shown in the UI)
 # ---------------------------------------------------------------------------
 KPI_DEFINITIONS = {
