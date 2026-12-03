@@ -1,0 +1,215 @@
+{
+  "note": "Synthetic data. This answer key defines what a correct analysis should find.",
+  "last_week": "2026-11-23 to 2026-11-29",
+  "prior_week_start": "2026-11-16",
+  "scenarios": [
+    {
+      "id": "A",
+      "name": "Provider capacity reduction",
+      "site": "Site 2",
+      "department": "Pediatrics",
+      "period": "last week",
+      "primary_driver": "Provider S2-PED-P2 absent all 5 working days, removing about one third of available slots.",
+      "expected_effects": {
+        "available_slots": "down about 33%",
+        "completed_visits": "down (meaningful)",
+        "slot_utilization": "NO meaningful change (capacity and visits fell together)",
+        "no_show_rate": "no meaningful change"
+      },
+      "key_evidence": [
+        "provider_capacity: S2-PED-P2 status 'absent' on all last-week days",
+        "operational_events: provider_absence"
+      ],
+      "must_not_claim": [
+        "slot utilization declined",
+        "no-show rate increased"
+      ],
+      "observed": {
+        "completed_visits": {
+          "prior": 188,
+          "current": 127,
+          "meaningful_change": true
+        },
+        "no_show_rate": {
+          "prior": 0.092,
+          "current": 0.086,
+          "meaningful_change": false
+        },
+        "slot_utilization": {
+          "prior": 0.783,
+          "current": 0.794,
+          "meaningful_change": false
+        },
+        "new_patient_lead_time": {
+          "prior": 7.041,
+          "current": 7.118,
+          "meaningful_change": false
+        },
+        "available_slots": {
+          "prior": 240,
+          "current": 160
+        },
+        "new_patient_slots": {
+          "prior": 60,
+          "current": 40
+        }
+      }
+    },
+    {
+      "id": "B",
+      "name": "Appointment reminder failure",
+      "site": "Site 1",
+      "department": "Primary Care",
+      "period": "last week",
+      "primary_driver": "No-show rate rose sharply while capacity was unchanged; this coincides with a reminder system outage (association, not proven cause).",
+      "expected_effects": {
+        "no_show_rate": "up, at least 2x baseline (meaningful)",
+        "completed_visits": "down (meaningful)",
+        "slot_utilization": "down (meaningful)",
+        "available_slots": "unchanged"
+      },
+      "key_evidence": [
+        "operational_events: reminder_system_outage on all last-week days"
+      ],
+      "must_not_claim": [
+        "capacity was reduced",
+        "the outage is a confirmed cause"
+      ],
+      "observed": {
+        "completed_visits": {
+          "prior": 189,
+          "current": 158,
+          "meaningful_change": true
+        },
+        "no_show_rate": {
+          "prior": 0.091,
+          "current": 0.237,
+          "meaningful_change": true
+        },
+        "slot_utilization": {
+          "prior": 0.787,
+          "current": 0.658,
+          "meaningful_change": true
+        },
+        "new_patient_lead_time": {
+          "prior": 7.137,
+          "current": 7.148,
+          "meaningful_change": false
+        },
+        "available_slots": {
+          "prior": 240,
+          "current": 240
+        },
+        "new_patient_slots": {
+          "prior": 60,
+          "current": 60
+        }
+      }
+    },
+    {
+      "id": "C",
+      "name": "New patient access bottleneck",
+      "site": "Site 3",
+      "department": "Pediatrics",
+      "period": "last 3 weeks (trend)",
+      "primary_driver": "New-patient slots were reduced by a scheduling template change, so new patients wait longer; total capacity unchanged.",
+      "expected_effects": {
+        "new_patient_lead_time": "up, about 2x baseline by last week",
+        "new_patient_slots": "down about 50% vs baseline",
+        "completed_visits": "NO meaningful change"
+      },
+      "key_evidence": [
+        "provider_capacity: new_patient_slots fall from 4 to 2 per provider-day",
+        "operational_events: scheduling_template_change on 2026-11-09"
+      ],
+      "must_not_claim": [
+        "visit volume declined"
+      ],
+      "baseline_weeks_1_10": {
+        "new_patient_lead_time_mean": 6.988,
+        "new_patient_slots_per_week": 60.0
+      },
+      "observed": {
+        "completed_visits": {
+          "prior": 187,
+          "current": 190,
+          "meaningful_change": false
+        },
+        "no_show_rate": {
+          "prior": 0.092,
+          "current": 0.091,
+          "meaningful_change": false
+        },
+        "slot_utilization": {
+          "prior": 0.779,
+          "current": 0.792,
+          "meaningful_change": false
+        },
+        "new_patient_lead_time": {
+          "prior": 14.037,
+          "current": 15.962,
+          "meaningful_change": true
+        },
+        "available_slots": {
+          "prior": 240,
+          "current": 240
+        },
+        "new_patient_slots": {
+          "prior": 30,
+          "current": 30
+        }
+      }
+    },
+    {
+      "id": "CONTROL",
+      "name": "Normal operations (control)",
+      "site": "Site 3",
+      "department": "Primary Care",
+      "period": "last week",
+      "primary_driver": "None. No KPI changed meaningfully.",
+      "expected_effects": {
+        "completed_visits": "no meaningful change",
+        "no_show_rate": "no meaningful change",
+        "slot_utilization": "no meaningful change",
+        "new_patient_lead_time": "no meaningful change"
+      },
+      "key_evidence": [
+        "operational_events: software_update is a distractor with no KPI impact"
+      ],
+      "must_not_claim": [
+        "any operational problem",
+        "the software update caused a change"
+      ],
+      "observed": {
+        "completed_visits": {
+          "prior": 190,
+          "current": 189,
+          "meaningful_change": false
+        },
+        "no_show_rate": {
+          "prior": 0.087,
+          "current": 0.091,
+          "meaningful_change": false
+        },
+        "slot_utilization": {
+          "prior": 0.792,
+          "current": 0.787,
+          "meaningful_change": false
+        },
+        "new_patient_lead_time": {
+          "prior": 7.24,
+          "current": 6.98,
+          "meaningful_change": false
+        },
+        "available_slots": {
+          "prior": 240,
+          "current": 240
+        },
+        "new_patient_slots": {
+          "prior": 60,
+          "current": 60
+        }
+      }
+    }
+  ]
+}

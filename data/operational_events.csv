@@ -1,0 +1,13 @@
+date,site,department,event_type,event_description
+2026-11-09,Site 3,Pediatrics,scheduling_template_change,Scheduling template changed: some new-patient slots converted to return-visit slots.
+2026-11-23,Site 2,Pediatrics,provider_absence,Provider S2-PED-P2 unavailable (planned leave).
+2026-11-23,Site 1,Primary Care,reminder_system_outage,Automated SMS appointment reminder system outage.
+2026-11-24,Site 2,Pediatrics,provider_absence,Provider S2-PED-P2 unavailable (planned leave).
+2026-11-24,Site 1,Primary Care,reminder_system_outage,Automated SMS appointment reminder system outage.
+2026-11-24,Site 3,Primary Care,software_update,Minor EHR software update installed overnight (no downtime reported).
+2026-11-25,Site 2,Pediatrics,provider_absence,Provider S2-PED-P2 unavailable (planned leave).
+2026-11-25,Site 1,Primary Care,reminder_system_outage,Automated SMS appointment reminder system outage.
+2026-11-26,Site 2,Pediatrics,provider_absence,Provider S2-PED-P2 unavailable (planned leave).
+2026-11-26,Site 1,Primary Care,reminder_system_outage,Automated SMS appointment reminder system outage.
+2026-11-27,Site 2,Pediatrics,provider_absence,Provider S2-PED-P2 unavailable (planned leave).
+2026-11-27,Site 1,Primary Care,reminder_system_outage,Automated SMS appointment reminder system outage.

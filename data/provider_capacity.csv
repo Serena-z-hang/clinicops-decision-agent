@@ -1,0 +1,1171 @@
+date,site,department,provider_id,available_slots,new_patient_slots,provider_availability_status
+2026-08-31,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-08-31,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-08-31,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-08-31,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-08-31,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-08-31,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-08-31,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-08-31,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-08-31,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-08-31,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-08-31,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-08-31,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-08-31,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-08-31,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-08-31,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-08-31,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-08-31,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-08-31,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-01,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-01,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-01,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-01,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-01,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-01,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-01,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-01,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-01,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-01,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-01,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-01,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-01,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-01,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-01,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-01,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-01,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-01,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-02,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-02,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-02,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-02,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-02,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-02,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-02,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-02,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-02,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-02,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-02,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-02,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-02,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-02,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-02,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-02,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-02,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-02,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-03,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-03,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-03,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-03,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-03,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-03,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-03,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-03,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-03,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-03,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-03,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-03,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-03,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-03,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-03,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-03,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-03,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-03,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-04,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-04,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-04,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-04,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-04,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-04,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-04,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-04,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-04,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-04,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-04,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-04,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-04,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-04,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-04,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-04,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-04,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-04,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-07,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-07,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-07,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-07,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-07,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-07,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-07,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-07,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-07,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-07,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-07,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-07,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-07,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-07,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-07,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-07,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-07,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-07,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-08,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-08,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-08,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-08,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-08,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-08,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-08,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-08,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-08,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-08,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-08,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-08,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-08,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-08,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-08,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-08,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-08,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-08,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-09,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-09,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-09,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-09,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-09,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-09,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-09,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-09,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-09,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-09,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-09,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-09,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-09,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-09,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-09,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-09,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-09,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-09,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-10,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-10,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-10,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-10,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-10,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-10,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-10,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-10,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-10,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-10,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-10,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-10,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-10,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-10,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-10,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-10,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-10,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-10,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-11,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-11,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-11,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-11,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-11,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-11,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-11,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-11,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-11,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-11,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-11,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-11,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-11,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-11,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-11,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-11,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-11,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-11,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-14,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-14,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-14,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-14,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-14,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-14,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-14,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-14,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-14,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-14,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-14,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-14,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-14,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-14,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-14,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-14,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-14,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-14,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-15,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-15,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-15,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-15,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-15,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-15,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-15,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-15,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-15,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-15,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-15,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-15,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-15,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-15,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-15,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-15,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-15,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-15,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-16,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-16,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-16,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-16,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-16,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-16,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-16,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-16,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-16,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-16,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-16,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-16,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-16,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-16,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-16,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-16,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-16,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-16,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-17,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-17,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-17,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-17,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-17,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-17,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-17,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-17,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-17,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-17,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-17,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-17,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-17,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-17,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-17,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-17,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-17,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-17,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-18,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-18,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-18,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-18,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-18,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-18,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-18,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-18,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-18,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-18,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-18,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-18,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-18,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-18,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-18,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-18,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-18,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-18,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-21,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-21,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-21,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-21,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-21,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-21,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-21,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-21,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-21,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-21,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-21,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-21,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-21,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-21,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-21,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-21,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-21,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-21,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-22,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-22,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-22,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-22,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-22,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-22,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-22,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-22,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-22,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-22,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-22,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-22,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-22,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-22,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-22,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-22,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-22,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-22,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-23,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-23,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-23,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-23,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-23,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-23,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-23,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-23,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-23,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-23,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-23,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-23,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-23,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-23,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-23,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-23,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-23,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-23,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-24,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-24,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-24,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-24,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-24,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-24,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-24,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-24,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-24,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-24,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-24,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-24,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-24,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-24,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-24,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-24,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-24,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-24,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-25,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-25,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-25,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-25,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-25,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-25,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-25,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-25,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-25,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-25,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-25,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-25,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-25,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-25,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-25,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-25,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-25,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-25,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-28,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-28,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-28,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-28,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-28,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-28,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-28,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-28,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-28,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-28,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-28,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-28,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-28,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-28,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-28,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-28,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-28,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-28,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-29,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-29,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-29,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-29,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-29,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-29,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-29,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-29,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-29,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-29,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-29,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-29,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-29,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-29,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-29,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-29,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-29,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-29,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-09-30,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-09-30,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-09-30,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-09-30,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-09-30,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-09-30,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-09-30,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-09-30,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-09-30,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-09-30,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-09-30,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-09-30,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-09-30,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-09-30,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-09-30,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-09-30,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-09-30,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-09-30,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-01,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-01,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-01,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-01,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-01,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-01,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-01,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-01,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-01,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-01,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-01,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-01,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-01,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-01,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-01,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-01,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-01,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-01,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-02,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-02,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-02,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-02,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-02,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-02,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-02,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-02,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-02,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-02,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-02,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-02,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-02,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-02,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-02,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-02,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-02,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-02,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-05,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-05,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-05,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-05,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-05,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-05,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-05,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-05,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-05,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-05,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-05,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-05,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-05,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-05,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-05,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-05,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-05,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-05,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-06,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-06,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-06,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-06,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-06,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-06,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-06,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-06,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-06,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-06,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-06,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-06,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-06,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-06,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-06,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-06,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-06,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-06,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-07,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-07,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-07,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-07,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-07,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-07,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-07,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-07,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-07,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-07,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-07,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-07,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-07,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-07,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-07,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-07,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-07,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-07,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-08,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-08,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-08,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-08,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-08,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-08,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-08,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-08,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-08,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-08,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-08,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-08,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-08,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-08,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-08,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-08,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-08,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-08,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-09,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-09,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-09,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-09,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-09,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-09,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-09,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-09,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-09,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-09,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-09,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-09,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-09,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-09,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-09,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-09,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-09,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-09,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-12,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-12,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-12,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-12,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-12,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-12,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-12,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-12,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-12,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-12,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-12,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-12,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-12,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-12,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-12,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-12,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-12,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-12,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-13,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-13,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-13,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-13,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-13,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-13,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-13,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-13,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-13,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-13,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-13,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-13,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-13,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-13,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-13,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-13,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-13,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-13,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-14,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-14,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-14,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-14,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-14,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-14,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-14,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-14,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-14,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-14,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-14,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-14,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-14,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-14,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-14,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-14,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-14,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-14,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-15,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-15,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-15,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-15,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-15,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-15,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-15,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-15,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-15,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-15,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-15,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-15,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-15,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-15,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-15,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-15,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-15,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-15,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-16,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-16,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-16,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-16,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-16,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-16,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-16,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-16,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-16,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-16,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-16,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-16,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-16,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-16,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-16,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-16,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-16,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-16,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-19,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-19,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-19,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-19,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-19,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-19,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-19,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-19,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-19,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-19,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-19,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-19,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-19,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-19,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-19,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-19,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-19,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-19,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-20,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-20,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-20,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-20,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-20,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-20,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-20,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-20,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-20,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-20,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-20,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-20,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-20,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-20,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-20,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-20,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-20,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-20,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-21,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-21,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-21,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-21,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-21,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-21,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-21,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-21,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-21,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-21,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-21,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-21,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-21,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-21,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-21,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-21,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-21,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-21,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-22,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-22,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-22,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-22,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-22,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-22,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-22,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-22,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-22,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-22,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-22,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-22,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-22,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-22,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-22,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-22,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-22,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-22,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-23,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-23,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-23,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-23,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-23,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-23,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-23,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-23,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-23,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-23,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-23,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-23,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-23,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-23,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-23,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-23,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-23,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-23,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-26,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-26,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-26,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-26,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-26,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-26,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-26,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-26,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-26,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-26,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-26,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-26,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-26,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-26,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-26,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-26,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-26,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-26,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-27,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-27,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-27,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-27,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-27,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-27,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-27,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-27,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-27,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-27,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-27,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-27,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-27,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-27,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-27,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-27,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-27,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-27,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-28,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-28,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-28,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-28,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-28,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-28,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-28,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-28,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-28,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-28,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-28,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-28,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-28,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-28,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-28,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-28,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-28,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-28,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-29,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-29,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-29,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-29,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-29,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-29,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-29,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-29,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-29,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-29,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-29,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-29,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-29,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-29,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-29,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-29,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-29,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-29,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-10-30,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-10-30,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-10-30,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-10-30,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-10-30,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-10-30,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-10-30,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-10-30,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-10-30,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-10-30,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-10-30,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-10-30,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-10-30,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-10-30,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-10-30,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-10-30,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-10-30,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-10-30,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-02,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-02,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-02,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-02,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-02,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-02,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-02,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-02,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-02,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-02,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-02,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-02,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-02,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-11-02,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-11-02,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-11-02,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-02,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-02,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-03,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-03,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-03,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-03,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-03,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-03,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-03,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-03,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-03,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-03,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-03,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-03,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-03,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-11-03,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-11-03,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-11-03,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-03,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-03,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-04,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-04,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-04,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-04,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-04,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-04,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-04,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-04,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-04,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-04,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-04,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-04,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-04,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-11-04,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-11-04,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-11-04,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-04,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-04,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-05,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-05,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-05,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-05,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-05,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-05,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-05,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-05,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-05,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-05,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-05,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-05,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-05,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-11-05,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-11-05,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-11-05,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-05,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-05,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-06,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-06,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-06,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-06,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-06,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-06,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-06,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-06,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-06,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-06,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-06,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-06,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-06,Site 3,Pediatrics,S3-PED-P1,16,4,available
+2026-11-06,Site 3,Pediatrics,S3-PED-P2,16,4,available
+2026-11-06,Site 3,Pediatrics,S3-PED-P3,16,4,available
+2026-11-06,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-06,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-06,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-09,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-09,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-09,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-09,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-09,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-09,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-09,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-09,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-09,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-09,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-09,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-09,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-09,Site 3,Pediatrics,S3-PED-P1,16,3,available
+2026-11-09,Site 3,Pediatrics,S3-PED-P2,16,3,available
+2026-11-09,Site 3,Pediatrics,S3-PED-P3,16,3,available
+2026-11-09,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-09,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-09,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-10,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-10,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-10,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-10,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-10,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-10,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-10,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-10,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-10,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-10,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-10,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-10,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-10,Site 3,Pediatrics,S3-PED-P1,16,3,available
+2026-11-10,Site 3,Pediatrics,S3-PED-P2,16,3,available
+2026-11-10,Site 3,Pediatrics,S3-PED-P3,16,3,available
+2026-11-10,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-10,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-10,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-11,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-11,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-11,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-11,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-11,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-11,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-11,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-11,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-11,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-11,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-11,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-11,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-11,Site 3,Pediatrics,S3-PED-P1,16,3,available
+2026-11-11,Site 3,Pediatrics,S3-PED-P2,16,3,available
+2026-11-11,Site 3,Pediatrics,S3-PED-P3,16,3,available
+2026-11-11,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-11,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-11,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-12,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-12,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-12,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-12,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-12,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-12,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-12,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-12,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-12,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-12,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-12,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-12,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-12,Site 3,Pediatrics,S3-PED-P1,16,3,available
+2026-11-12,Site 3,Pediatrics,S3-PED-P2,16,3,available
+2026-11-12,Site 3,Pediatrics,S3-PED-P3,16,3,available
+2026-11-12,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-12,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-12,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-13,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-13,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-13,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-13,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-13,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-13,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-13,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-13,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-13,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-13,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-13,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-13,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-13,Site 3,Pediatrics,S3-PED-P1,16,3,available
+2026-11-13,Site 3,Pediatrics,S3-PED-P2,16,3,available
+2026-11-13,Site 3,Pediatrics,S3-PED-P3,16,3,available
+2026-11-13,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-13,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-13,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-16,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-16,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-16,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-16,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-16,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-16,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-16,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-16,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-16,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-16,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-16,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-16,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-16,Site 3,Pediatrics,S3-PED-P1,16,2,available
+2026-11-16,Site 3,Pediatrics,S3-PED-P2,16,2,available
+2026-11-16,Site 3,Pediatrics,S3-PED-P3,16,2,available
+2026-11-16,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-16,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-16,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-17,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-17,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-17,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-17,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-17,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-17,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-17,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-17,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-17,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-17,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-17,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-17,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-17,Site 3,Pediatrics,S3-PED-P1,16,2,available
+2026-11-17,Site 3,Pediatrics,S3-PED-P2,16,2,available
+2026-11-17,Site 3,Pediatrics,S3-PED-P3,16,2,available
+2026-11-17,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-17,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-17,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-18,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-18,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-18,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-18,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-18,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-18,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-18,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-18,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-18,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-18,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-18,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-18,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-18,Site 3,Pediatrics,S3-PED-P1,16,2,available
+2026-11-18,Site 3,Pediatrics,S3-PED-P2,16,2,available
+2026-11-18,Site 3,Pediatrics,S3-PED-P3,16,2,available
+2026-11-18,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-18,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-18,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-19,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-19,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-19,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-19,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-19,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-19,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-19,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-19,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-19,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-19,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-19,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-19,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-19,Site 3,Pediatrics,S3-PED-P1,16,2,available
+2026-11-19,Site 3,Pediatrics,S3-PED-P2,16,2,available
+2026-11-19,Site 3,Pediatrics,S3-PED-P3,16,2,available
+2026-11-19,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-19,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-19,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-20,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-20,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-20,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-20,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-20,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-20,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-20,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-20,Site 2,Pediatrics,S2-PED-P2,16,4,available
+2026-11-20,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-20,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-20,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-20,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-20,Site 3,Pediatrics,S3-PED-P1,16,2,available
+2026-11-20,Site 3,Pediatrics,S3-PED-P2,16,2,available
+2026-11-20,Site 3,Pediatrics,S3-PED-P3,16,2,available
+2026-11-20,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-20,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-20,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-23,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-23,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-23,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-23,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-23,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-23,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-23,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-23,Site 2,Pediatrics,S2-PED-P2,0,0,absent
+2026-11-23,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-23,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-23,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-23,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-23,Site 3,Pediatrics,S3-PED-P1,16,2,available
+2026-11-23,Site 3,Pediatrics,S3-PED-P2,16,2,available
+2026-11-23,Site 3,Pediatrics,S3-PED-P3,16,2,available
+2026-11-23,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-23,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-23,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-24,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-24,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-24,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-24,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-24,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-24,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-24,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-24,Site 2,Pediatrics,S2-PED-P2,0,0,absent
+2026-11-24,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-24,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-24,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-24,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-24,Site 3,Pediatrics,S3-PED-P1,16,2,available
+2026-11-24,Site 3,Pediatrics,S3-PED-P2,16,2,available
+2026-11-24,Site 3,Pediatrics,S3-PED-P3,16,2,available
+2026-11-24,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-24,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-24,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-25,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-25,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-25,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-25,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-25,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-25,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-25,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-25,Site 2,Pediatrics,S2-PED-P2,0,0,absent
+2026-11-25,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-25,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-25,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-25,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-25,Site 3,Pediatrics,S3-PED-P1,16,2,available
+2026-11-25,Site 3,Pediatrics,S3-PED-P2,16,2,available
+2026-11-25,Site 3,Pediatrics,S3-PED-P3,16,2,available
+2026-11-25,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-25,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-25,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-26,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-26,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-26,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-26,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-26,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-26,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-26,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-26,Site 2,Pediatrics,S2-PED-P2,0,0,absent
+2026-11-26,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-26,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-26,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-26,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-26,Site 3,Pediatrics,S3-PED-P1,16,2,available
+2026-11-26,Site 3,Pediatrics,S3-PED-P2,16,2,available
+2026-11-26,Site 3,Pediatrics,S3-PED-P3,16,2,available
+2026-11-26,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-26,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-26,Site 3,Primary Care,S3-PC-P3,16,4,available
+2026-11-27,Site 1,Pediatrics,S1-PED-P1,16,4,available
+2026-11-27,Site 1,Pediatrics,S1-PED-P2,16,4,available
+2026-11-27,Site 1,Pediatrics,S1-PED-P3,16,4,available
+2026-11-27,Site 1,Primary Care,S1-PC-P1,16,4,available
+2026-11-27,Site 1,Primary Care,S1-PC-P2,16,4,available
+2026-11-27,Site 1,Primary Care,S1-PC-P3,16,4,available
+2026-11-27,Site 2,Pediatrics,S2-PED-P1,16,4,available
+2026-11-27,Site 2,Pediatrics,S2-PED-P2,0,0,absent
+2026-11-27,Site 2,Pediatrics,S2-PED-P3,16,4,available
+2026-11-27,Site 2,Primary Care,S2-PC-P1,16,4,available
+2026-11-27,Site 2,Primary Care,S2-PC-P2,16,4,available
+2026-11-27,Site 2,Primary Care,S2-PC-P3,16,4,available
+2026-11-27,Site 3,Pediatrics,S3-PED-P1,16,2,available
+2026-11-27,Site 3,Pediatrics,S3-PED-P2,16,2,available
+2026-11-27,Site 3,Pediatrics,S3-PED-P3,16,2,available
+2026-11-27,Site 3,Primary Care,S3-PC-P1,16,4,available
+2026-11-27,Site 3,Primary Care,S3-PC-P2,16,4,available
+2026-11-27,Site 3,Primary Care,S3-PC-P3,16,4,available

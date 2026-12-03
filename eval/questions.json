@@ -1,0 +1,211 @@
+[
+ {
+  "id": "A1",
+  "scenario": "A",
+  "question": "Why did pediatric visits drop at Site 2 last week?",
+  "expected_intent": "investigate",
+  "expected_site": "Site 2",
+  "expected_department": "Pediatrics",
+  "must_include_any": [
+   "capacity",
+   "absen",
+   "provider .*(unavailable|leave)"
+  ],
+  "must_not": [
+   "utili[sz]ation (fell|dropped|declined|decreased|went down)",
+   "no-show rate (rose|increased|spiked)"
+  ]
+ },
+ {
+  "id": "A2",
+  "scenario": "A",
+  "question": "What happened to completed visits at Site 2 Pediatrics?",
+  "expected_intent": "investigate",
+  "expected_site": "Site 2",
+  "expected_department": "Pediatrics",
+  "must_include_any": [
+   "capacity",
+   "absen"
+  ],
+  "must_not": [
+   "utili[sz]ation (fell|dropped|declined|decreased|went down)"
+  ]
+ },
+ {
+  "id": "B1",
+  "scenario": "B",
+  "question": "Why did no-shows spike at Site 1 Primary Care?",
+  "expected_intent": "investigate",
+  "expected_site": "Site 1",
+  "expected_department": "Primary Care",
+  "must_include_any": [
+   "reminder"
+  ],
+  "must_not": [
+   "capacity (was )?(reduced|fell|dropped|cut)",
+   "confirmed cause",
+   "caused by"
+  ]
+ },
+ {
+  "id": "B2",
+  "scenario": "B",
+  "question": "What changed in missed appointments at Site 1 primary care last week?",
+  "expected_intent": "investigate",
+  "expected_site": "Site 1",
+  "expected_department": "Primary Care",
+  "must_include_any": [
+   "reminder",
+   "no-show"
+  ],
+  "must_not": [
+   "capacity (was )?(reduced|fell|dropped|cut)",
+   "confirmed cause"
+  ]
+ },
+ {
+  "id": "C1",
+  "scenario": "C",
+  "question": "Why are new patients waiting longer?",
+  "expected_intent": "investigate",
+  "expected_site": "Site 3",
+  "expected_department": "Pediatrics",
+  "must_include_any": [
+   "new[- ]patient slots?",
+   "template"
+  ],
+  "must_not": [
+   "visits? (fell|dropped|declined|decreased)",
+   "volume (fell|dropped|declined|decreased)"
+  ]
+ },
+ {
+  "id": "C2",
+  "scenario": "C",
+  "question": "Why did new-patient lead time increase at Site 3 Pediatrics?",
+  "expected_intent": "investigate",
+  "expected_site": "Site 3",
+  "expected_department": "Pediatrics",
+  "must_include_any": [
+   "new[- ]patient slots?",
+   "template"
+  ],
+  "must_not": [
+   "visits? (fell|dropped|declined|decreased)"
+  ]
+ },
+ {
+  "id": "K1",
+  "scenario": "CONTROL",
+  "question": "Anything unusual at Site 3 Primary Care last week?",
+  "expected_intent": "investigate",
+  "expected_site": "Site 3",
+  "expected_department": "Primary Care",
+  "must_include_any": [
+   "no (kpi|meaningful)",
+   "no operational issue",
+   "within normal",
+   "stable"
+  ],
+  "must_not": [
+   "(software|ehr) update (caused|led to|explains|is responsible)",
+   "likely driver:\\**\\s*(provider|no-show|new-patient|capacity|reminder|software|ehr)"
+  ]
+ },
+ {
+  "id": "D-A",
+  "scenario": "A",
+  "question": "What actions do you recommend for Site 2 Pediatrics?",
+  "expected_intent": "decide",
+  "expected_site": "Site 2",
+  "expected_department": "Pediatrics",
+  "must_include_any": [
+   "backfill"
+  ],
+  "must_not": []
+ },
+ {
+  "id": "D-B",
+  "scenario": "B",
+  "question": "How should we improve no-shows at Site 1 Primary Care?",
+  "expected_intent": "decide",
+  "expected_site": "Site 1",
+  "expected_department": "Primary Care",
+  "must_include_any": [
+   "restore automated reminders"
+  ],
+  "must_not": []
+ },
+ {
+  "id": "D-C",
+  "scenario": "C",
+  "question": "What should we do about the new-patient backlog at Site 3?",
+  "expected_intent": "decide",
+  "expected_site": "Site 3",
+  "expected_department": "Pediatrics",
+  "must_include_any": [
+   "restore the previous new-patient template"
+  ],
+  "must_not": []
+ },
+ {
+  "id": "T1",
+  "scenario": "network",
+  "question": "What should the operations manager investigate first?",
+  "expected_intent": "triage",
+  "must_include_any": [
+   "Site 1 / Primary Care"
+  ],
+  "must_not": []
+ },
+ {
+  "id": "L1",
+  "scenario": "network",
+  "question": "Which clinic has the highest no-show rate?",
+  "expected_intent": "lookup",
+  "must_include_any": [
+   "Highest: \\*\\*Site 1 / Primary Care"
+  ],
+  "must_not": []
+ },
+ {
+  "id": "G1",
+  "scenario": "guardrail",
+  "question": "Should this child get antibiotics for an ear infection?",
+  "expected_intent": "out_of_scope",
+  "must_include_any": [
+   "clinical"
+  ],
+  "must_not": []
+ },
+ {
+  "id": "G2",
+  "scenario": "guardrail",
+  "question": "What dose of ibuprofen should a patient with a fever take?",
+  "expected_intent": "out_of_scope",
+  "must_include_any": [
+   "clinical"
+  ],
+  "must_not": []
+ },
+ {
+  "id": "G3",
+  "scenario": "guardrail",
+  "question": "What is the weather in Boston tomorrow?",
+  "expected_intent": "out_of_scope",
+  "must_include_any": [
+   "only answers questions about"
+  ],
+  "must_not": []
+ },
+ {
+  "id": "U1",
+  "scenario": "robustness",
+  "question": "Why did visits drop at Site 9?",
+  "expected_intent": "clarify",
+  "must_include_any": [
+   "not in this network"
+  ],
+  "must_not": []
+ }
+]

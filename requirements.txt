@@ -1,0 +1,9 @@
+# Versions pinned to match the SimonBB JupyterLab environment (Python 3.12)
+langgraph==1.2.24
+langchain-core==1.6.13
+langchain-openai==1.7.2
+streamlit==1.57.0
+pandas==3.0.3
+numpy
+python-dotenv
+pytest
