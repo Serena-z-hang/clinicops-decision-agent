@@ -98,6 +98,7 @@ def main() -> None:
             "ranking_correct": [r["segment"] for r in rev["ranking"]["ranking"]] == expected_order,
             "path": rev["path"], "agent_tool_calls": rev.get("tool_calls_made", 0),
             "auto_completed_steps": sum(1 for t in rev["trace"] if t.get("auto")),
+            "self_checks": rev.get("reflections", 0),
             "evidence_check_passed": rev["validation"]["passed"], "answer_source": rev["answer_source"],
             "seconds": round(time.perf_counter() - t0, 2), "error": None,
         }
@@ -127,6 +128,7 @@ def main() -> None:
         "agent_review_path": review_row.get("path"),
         "agent_review_tool_calls_by_agent": review_row.get("agent_tool_calls"),
         "agent_review_auto_completed_steps": review_row.get("auto_completed_steps"),
+        "agent_review_self_checks": review_row.get("self_checks"),
         "note": "Synthetic data with planted scenarios. Measures agreement with the answer key, not real-world impact.",
     }
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)

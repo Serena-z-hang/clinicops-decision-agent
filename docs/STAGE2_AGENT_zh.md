@@ -47,11 +47,19 @@
 
 **局限要主动说：** Site 3 是新病人等待时间问题，眼下没有收入损失，所以业务影响得分是 0。但患者等待本身也很重要。真实场景中，应该把"患者可及性"作为第三个维度加进来。这是下一步可以改进的地方。
 
+## 4.5 自我检查（Self-check）
+
+Agent 说 DONE 之后，系统先检查评估是否完整：有没有扫描全网络、每个被标记的诊所有没有诊断、有没有模拟方案、模拟之后有没有重新排序。如果有遗漏，就把**遗漏清单发回给 Agent**，让它自己继续调用工具补上（最多一次）。之后仍然漏掉的，才由 Python 补全。
+
+**为什么这么设计：** 第一次用真实模型（Qwen3-32B）评估时，Agent 自己调用了 7 次工具，Python 补全了 11 步。自我检查让 AI 有机会自己发现并纠正遗漏，这是 "plan → act → check → act again" 的 agentic 模式，而且每一步都记录在执行过程里。
+
+**Q&A：** *"I added a self-check step. When the agent says it's done, the system checks whether every flagged clinic was diagnosed, simulated and ranked, and sends the list of gaps back to the agent once so it can finish the job itself. Anything still missing is completed by Python and labeled as auto-completed."*
+
 ## 5. 安全网（为什么不会演示翻车）
 
 - **参数有限制：** 站点、科室、方案编号都只能从固定列表里选，模型编不出不存在的诊所。
 - **出错不会崩溃：** 工具出错时，错误信息会返回给 Agent，让它自己修正。
-- **调用次数上限：** 最多 18 次，防止陷入死循环。
+- **调用次数上限：** 最多 24 次，防止陷入死循环。
 - **Finalize 节点：** 如果 Agent 漏掉了某个诊所，Python 会补上，并在执行过程里**标注为 auto-completed**。界面上会分别显示"Agent 调用了几次工具"和"自动补全了几步"，如实呈现 AI 实际做了多少。
 - **模型挂了：** 整个流程自动切换到规则模式，结果一样完整。
 

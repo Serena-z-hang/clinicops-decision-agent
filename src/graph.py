@@ -54,6 +54,8 @@ class AgentState(TypedDict, total=False):
     messages: list
     tool_calls_made: int
     goal: str
+    reflections: int
+    gaps: list
     interactions: list
     ranking: Any
     started_at: float
@@ -229,7 +231,8 @@ You decide which tools to call and in what order. A thorough review usually:
 - ranks the actions with rank_actions.
 Skip segments that were not flagged unless the goal asks about them. You may call several tools in one turn.
 Budget: at most {max_calls} tool calls. Never invent numbers; rely only on tool results.
-When rank_actions has been called after your last simulation, reply with the single word DONE."""
+When rank_actions has been called after your last simulation, reply with the single word DONE.
+A self-check runs when you reply DONE; if it lists gaps, continue with tool calls to close them."""
 
 
 def _fn(name: str, description: str, props: dict | None = None, required: list | None = None) -> dict:
@@ -293,9 +296,24 @@ def build_review_graph(data: dict, llm: Any = None):
     def agent_next(state: dict) -> str:
         msgs = state.get("messages") or []
         last = msgs[-1] if msgs else None
+        if state.get("llm_error"):
+            return "finalize"
         if isinstance(last, AIMessage) and last.tool_calls and state.get("tool_calls_made", 0) < review.MAX_REVIEW_TOOL_CALLS:
             return "tools"
+        if llm_tools is not None and state.get("reflections", 0) < review.MAX_REFLECTIONS:
+            return "reflect"
         return "finalize"
+
+    def reflect(state: dict) -> dict:
+        out = review.reflect_node(state, data)
+        if out["gaps"]:
+            note = ("Self-check: the review is not complete yet. Missing:\n- " + "\n- ".join(out["gaps"])
+                    + "\nContinue with tool calls to close these gaps, then reply DONE.")
+            out["messages"] = list(state["messages"]) + [HumanMessage(content=note)]
+        return out
+
+    def after_reflect(state: dict) -> str:
+        return "agent" if state.get("gaps") else "finalize"
 
     def run_tools(state: dict) -> dict:
         store = EvidenceStore(state["evidence"])
@@ -320,12 +338,14 @@ def build_review_graph(data: dict, llm: Any = None):
     g.add_node("start", start)
     g.add_node("agent", agent)
     g.add_node("tools", run_tools)
+    g.add_node("reflect", reflect)
     g.add_node("finalize", lambda s: review.finalize_node(s, data))
     g.add_node("compose", lambda s: review.compose_review_node(s, data, llm))
     g.add_node("validate", lambda s: review.validate_review_node(s, data))
     g.add_edge(START, "start")
     g.add_edge("start", "agent")
-    g.add_conditional_edges("agent", agent_next, {"tools": "tools", "finalize": "finalize"})
+    g.add_conditional_edges("agent", agent_next, {"tools": "tools", "reflect": "reflect", "finalize": "finalize"})
+    g.add_conditional_edges("reflect", after_reflect, {"agent": "agent", "finalize": "finalize"})
     g.add_edge("tools", "agent")
     g.add_edge("finalize", "compose")
     g.add_edge("compose", "validate")

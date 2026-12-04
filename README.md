@@ -69,13 +69,17 @@ flowchart LR
     G[Manager goal] --> A[Agent: LLM plans next step]
     A -- tool call --> T[10 tools: scan_anomalies, compare_periods, capacity_check,<br/>no_show_breakdown, new_patient_access, event_lookup, get_kpi_summary,<br/>diagnose_segment, lookup_playbook, simulate_intervention, rank_actions]
     T -- result + evidence ID --> A
-    A -- DONE --> F[Finalize: auto-complete skipped steps]
+    A -- DONE --> S{Self-check: gaps?}
+    S -- gaps listed, once --> A
+    S -- complete --> F[Finalize: auto-complete skipped steps]
     F --> C[Compose brief] --> V{Validate numbers}
     V -- failed LLM draft --> C
 ```
 
 The LLM decides which tools to call and in what order; Python computes every number.
-If the agent skips a step, `finalize` completes it and marks it *auto-completed* in the trace,
+When the agent says DONE, a self-check lists any flagged clinic it did not diagnose, simulate or
+rank and sends the gaps back to the agent once. Anything still missing is completed by `finalize`,
+marked *auto-completed* in the trace,
 so the review is always whole and the trace shows honestly what the AI did.
 
 ### Question answering and decide routes

@@ -29,7 +29,8 @@ from src.simulator import simulate, state_from_kpis
 from src.tools import EvidenceStore
 from src.validate import validate_answer
 
-MAX_REVIEW_TOOL_CALLS = 18
+MAX_REVIEW_TOOL_CALLS = 24
+MAX_REFLECTIONS = 1  # how many times the agent is asked to continue after a self-check
 DEFAULT_GOAL = "Review last week's clinic operations and recommend what the operations manager should do first."
 DRIVERS = list(decision.DRIVER_LABELS)
 OPTION_IDS = list(decision.OPTION_DRIVER)
@@ -238,6 +239,7 @@ def initial_review_state(goal: str = DEFAULT_GOAL) -> dict:
     return {
         "question": goal, "goal": goal, "intent": "review", "site": None, "department": None,
         "evidence": [], "trace": [], "interactions": [], "messages": [], "tool_calls_made": 0,
+        "reflections": 0, "gaps": [],
         "path": "", "llm_error": None, "ranking": None, "answer": "", "answer_source": "",
         "validation": None, "compose_attempts": 0, "started_at": time.time(),
     }
@@ -252,6 +254,51 @@ def log_interaction(state: dict, kind: str, content: str, **extra) -> list:
 def trace_tool(state: dict, rec: dict, name: str, args: dict, auto: bool) -> dict:
     return {"step": "tool", "tool": name, "args": args, "evidence_id": rec.get("evidence_id"),
             "summary": summarize(rec), "auto": auto}
+
+
+def coverage_gaps(state: dict, data: dict) -> list[str]:
+    """Self-check after the agent says DONE: which parts of a complete review are missing?
+
+    Uses only the evidence the agent gathered (plus the deterministic scan to know
+    which segments were flagged). Returns plain-language gaps, empty if complete.
+    """
+    store = EvidenceStore(state["evidence"])
+    gaps: list[str] = []
+    if not store.by_tool("scan_anomalies"):
+        gaps.append("You have not scanned the network yet (scan_anomalies).")
+        return gaps
+    flagged = []
+    for a in store.by_tool("scan_anomalies")[-1]["anomalies"]:
+        seg = (a["site"], a["department"])
+        if seg not in flagged:
+            flagged.append(seg)
+    diagnosed = {(r["args"]["site"], r["args"]["department"]) for r in store.by_tool("diagnose_segment")}
+    simulated = {(r["args"]["site"], r["args"]["department"]) for r in store.by_tool("simulate_intervention")}
+    for site, dept in flagged:
+        if (site, dept) not in diagnosed:
+            gaps.append(f"{site} / {dept} was flagged but not diagnosed (diagnose_segment).")
+        elif (site, dept) not in simulated and decision.diagnose(data, site, dept):
+            gaps.append(f"{site} / {dept} has a likely driver but no simulated options "
+                        "(lookup_playbook, then simulate_intervention).")
+    ranks = store.by_tool("rank_actions")
+    last_rank = int(ranks[-1]["evidence_id"][1:]) if ranks else -1
+    last_sim = max((int(r["evidence_id"][1:]) for r in store.by_tool("simulate_intervention")), default=-1)
+    if not ranks or last_sim > last_rank:
+        gaps.append("Actions have not been ranked after the latest simulations (rank_actions).")
+    return gaps
+
+
+def reflect_node(state: dict, data: dict) -> dict:
+    """Self-check step: if the review is incomplete, tell the agent what is missing."""
+    gaps = coverage_gaps(state, data)
+    n = state.get("reflections", 0) + 1
+    if gaps:
+        detail = f"self-check #{n}: {len(gaps)} gaps found; asking the agent to continue: " + " ".join(gaps)
+    else:
+        detail = f"self-check #{n}: review complete"
+    return {"reflections": n, "gaps": gaps,
+            "trace": state["trace"] + [{"step": "reflect", "detail": detail}],
+            "interactions": log_interaction(state, "system→agent", detail)}
 
 
 def finalize_node(state: dict, data: dict) -> dict:

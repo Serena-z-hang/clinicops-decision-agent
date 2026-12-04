@@ -42,7 +42,10 @@ class FakeToolModel:
             raise TimeoutError("simulated timeout")
         if self.i < len(self.script):
             self.i += 1
-            return AIMessage(content="", tool_calls=self.script[self.i - 1])
+            step = self.script[self.i - 1]
+            if step == "DONE":
+                return AIMessage(content="DONE")
+            return AIMessage(content="", tool_calls=step)
         return AIMessage(content="DONE")
 
 
@@ -62,7 +65,10 @@ class FakeLLM:
 
 
 def test_agent_path_with_auto_completion(data):
+    """Agent covers Site 1 only, ignores the self-check -> safety net completes the rest."""
     r = G.run_review(G.build_review_graph(data, FakeLLM(SCRIPT_PARTIAL)))
+    reflect = [t for t in r["trace"] if t.get("step") == "reflect"]
+    assert len(reflect) == 1 and "gaps found" in reflect[0]["detail"]
     agent_tools = [t["tool"] for t in r["trace"] if t.get("step") == "tool" and not t["auto"]]
     assert agent_tools[:3] == ["scan_anomalies", "compare_periods", "diagnose_segment"]
     assert r["tool_calls_made"] == 6
@@ -98,3 +104,19 @@ def test_model_failure_falls_back_to_rules(data):
 def test_stream_yields_each_node(data):
     nodes = [n for n, _ in G.stream_review(G.build_review_graph(data, None))]
     assert nodes[0] == "start" and "finalize" in nodes and nodes[-1] == "validate"
+
+
+def test_self_check_makes_agent_close_gaps(data):
+    """After DONE, the self-check lists gaps; the agent continues and finishes the review itself."""
+    s2 = {"site": "Site 2", "department": "Pediatrics"}
+    s3 = {"site": "Site 3", "department": "Pediatrics"}
+    script = SCRIPT_PARTIAL + ["DONE",
+        [call("diagnose_segment", "g1", **s2), call("diagnose_segment", "g2", **s3)],
+        [call("lookup_playbook", "g3", driver="capacity_reduction"), call("lookup_playbook", "g4", driver="new_patient_access")],
+        [call("simulate_intervention", "g5", option_id="backfill_full", **s2),
+         call("simulate_intervention", "g6", option_id="restore_template", **s3)],
+        [call("rank_actions", "g7")]]
+    r = G.run_review(G.build_review_graph(data, FakeLLM(script)))
+    assert r["path"] == "llm_agent", [t for t in r["trace"] if t.get("auto")]
+    assert r["tool_calls_made"] == 6 + 7
+    assert any(i["type"] == "system→agent" for i in r["interactions"])

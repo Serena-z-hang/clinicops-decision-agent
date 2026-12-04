@@ -392,7 +392,8 @@ def page_dashboard() -> None:
 # ---------------------------------------------------------------------------
 # Page: Operations Agent (Stage 2)
 # ---------------------------------------------------------------------------
-STEP_ICONS = {"goal": "🎯", "agent": "🧠", "tool": "🔧", "finalize": "🧩", "compose": "📝", "validate": "🔎"}
+STEP_ICONS = {"goal": "🎯", "agent": "🧠", "tool": "🔧", "reflect": "🪞", "finalize": "🧩", "compose": "📝",
+              "validate": "🔎"}
 
 
 def step_line(t: dict) -> str:
@@ -405,6 +406,8 @@ def step_line(t: dict) -> str:
         return md_safe(f"{icon} **Goal received:** {t['detail']}")
     if t.get("step") == "agent":
         return md_safe(f"{icon} **Agent:** {t['detail']}")
+    if t.get("step") == "reflect":
+        return md_safe(f"{icon} **Self-check:** {t['detail']}")
     if t.get("step") == "validate":
         return f"{icon} **Evidence check:** " + ("passed" if t["detail"] == "passed" else "warnings")
     return md_safe(f"{icon} **{t['step'].title()}:** {t.get('detail', '')}")
@@ -422,10 +425,12 @@ def review_loop_dot(res: dict) -> str:
         f'goal [label="Manager goal", {on}];',
         f'agent [label="Agent (LLM)\\nplans next step", {on if used_llm else off}];',
         f'tools [label="10 analytics tools\\n{agent_calls} calls by agent", {on if used_llm else off}];',
+        f'chk [label="Self-check\\nfind gaps", {on if res.get("reflections") else off}];',
         f'fin [label="Finalize\\n{auto} steps auto-completed", {on}];',
         f'comp [label="Compose brief", {on}]; val [label="Validate\\nnumbers + evidence IDs", {on}];',
         'goal -> agent; agent -> tools [label=" call", fontsize=9]; tools -> agent [label=" result", fontsize=9];',
-        'agent -> fin [label=" DONE", fontsize=9]; fin -> comp -> val;}',
+        'agent -> chk [label=" DONE", fontsize=9]; chk -> agent [label=" gaps", fontsize=9];',
+        'chk -> fin [label=" complete", fontsize=9]; fin -> comp -> val;}',
     ])
 
 
