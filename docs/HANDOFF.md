@@ -1,5 +1,10 @@
 # 开发交接报告：ClinicOps Decision Agent MVP
 
+> **v3（第二阶段：Operations Agent）：** 新增按目标自主工作的 Agent（`src/review.py`，以及 `graph.build_review_graph`），配有 10 个工具、跨诊所的行动优先级、实时执行过程、交互日志和经理审批。Dashboard 新增"Run the Operations Agent"按钮。讲解见 `docs/STAGE2_AGENT_zh.md`。
+> **验证状态：** 我这边 56 passed（另有 3 个测试文件因缺少 langgraph 或 streamlit 被跳过）；用模拟版 LangGraph 和脚本化的假 LLM 跑集成测试，14 passed。**学校模型能否按目标自主规划，还没有用真实模型验证**，需要在 SimonBB 上运行，并看 `eval/run_eval.py --mode llm` 里的 `agent_review_*` 几项。
+>
+> **v2.2：** 部署自检脚本 `scripts/check_env.py`、后台启动脚本 `scripts/run_app.sh`、模型名查询 `src/model_info.py`、部署指南 `docs/DEPLOY_SIMONBB.md`。
+>
 > **v2.1 修复（根据本地截图）：** 美元金额被 Streamlit 当成数学公式显示的 bug；热力图出现粉紫色和偏蓝的问题（改成 RGB 插值）；周报预览的标题重复且过大；Weekly KPI table 改成易读格式；隐藏右上角的 Deploy 按钮。新增一项界面测试，专门检查美元符号是否转义正确。
 >
 > **v2 更新（2026-12-03 下午）**

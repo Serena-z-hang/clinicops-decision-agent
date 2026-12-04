@@ -31,7 +31,10 @@ All data is **100% synthetic**. No real patients, no PHI, no employer data.
 1. **Python computes, the LLM explains.** All KPI values, comparisons and
    simulations are computed in Python (`src/kpis.py`, tools, simulator).
    The LLM must never produce or recalculate a number on its own.
-2. **Routing is deterministic.** Intent comes from UI buttons or a rule-based
+2. **Operations Agent decides its own steps.** In `graph.build_review_graph` the LLM chooses tools
+   from a goal; `review.finalize_node` only fills gaps and marks them `auto`. Do not script the
+   tool order in the prompt, and keep the gap-filling honest in the trace.
+3. **Routing of free-text questions is deterministic.** Intent comes from UI buttons or a rule-based
    router in Python. Smoke tests showed the course model is unreliable at intent
    classification but reliable at tool calling. Do not replace routing with an LLM.
 3. **Clinical guardrail.** Any clinical / patient-care question (diagnosis,
@@ -80,6 +83,7 @@ src/router.py             clinical guardrail + rule-based intent routing
 src/brief.py              LLM prompts + deterministic answer templates
 src/validate.py           evidence validator (numbers and evidence IDs)
 src/report.py             Weekly Operations Review (deterministic, Markdown + HTML)
+src/review.py             Operations Agent (goal-driven review): tools, rank_actions, finalize
 src/pipeline.py           node logic (LangGraph-independent, unit-tested)
 src/graph.py              LangGraph wiring + LLM tool-calling loop
 scripts/generate_data.py  writes data/*.csv and data/answer_key.json

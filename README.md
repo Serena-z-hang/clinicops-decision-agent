@@ -15,6 +15,16 @@ final call.**
 
 ---
 
+## Why I built this
+
+Before graduate school I worked as a Business Analyst intern at a hospital, mapping
+operational processes, interviewing stakeholders and writing requirements for digital
+improvements. I also worked on a healthcare product innovation project. I saw how much
+of an operations manager's week goes into finding out *what changed* before anyone can
+decide *what to do*. This prototype is my attempt to combine that operations experience
+with the analytics and agentic AI skills from my MS in Business Analytics. It is a
+prototype on synthetic data, not a deployed hospital system.
+
 ## 1. Business problem and value
 
 Outpatient operations managers run a weekly review. When visits drop, no-shows rise, or
@@ -43,6 +53,7 @@ Today this takes manual data pulls and judgment calls. ClinicOps Decision Agent:
 
 | Page | What the user gets |
 |---|---|
+| **Operations Agent** | Give the agent a goal ("review last week and recommend what to fix first"). It plans its own steps, calls 10 analytics tools, simulates playbook options and ranks actions by urgency + business impact. Live execution trace, priority matrix, interaction log (user↔agent, agent↔tool) and manager approval |
 | **Dashboard** | KPI cards, a site × department heatmap of what got worse, severity-coded anomaly cards with **Investigate** / **Recommend actions** buttons, and a trend chart with the normal range shaded |
 | **AI Operations Analyst** | Free-text questions or button actions; an agent selects analytical tools and writes a brief with evidence IDs; automatic evidence check; a **live workflow graph** highlighting the steps the agent took; option charts with illustrative dollar impact; manager decision; downloadable brief |
 | **What-if Simulator** | Sliders for capacity, new-patient slots, slot conversion, no-show rate, overbooking and staff hours; adjustable financial assumptions; before/after charts |
@@ -50,6 +61,24 @@ Today this takes manual data pulls and judgment calls. ClinicOps Decision Agent:
 | **About & Method** | Business problem, architecture, KPI definitions, latest evaluation results |
 
 ## 3. Architecture
+
+### Operations Agent (goal-driven review)
+
+```mermaid
+flowchart LR
+    G[Manager goal] --> A[Agent: LLM plans next step]
+    A -- tool call --> T[10 tools: scan_anomalies, compare_periods, capacity_check,<br/>no_show_breakdown, new_patient_access, event_lookup, get_kpi_summary,<br/>diagnose_segment, lookup_playbook, simulate_intervention, rank_actions]
+    T -- result + evidence ID --> A
+    A -- DONE --> F[Finalize: auto-complete skipped steps]
+    F --> C[Compose brief] --> V{Validate numbers}
+    V -- failed LLM draft --> C
+```
+
+The LLM decides which tools to call and in what order; Python computes every number.
+If the agent skips a step, `finalize` completes it and marks it *auto-completed* in the trace,
+so the review is always whole and the trace shows honestly what the AI did.
+
+### Question answering and decide routes
 
 ```mermaid
 flowchart TD
@@ -129,12 +158,17 @@ src/router.py             clinical guardrail + rule-based routing
 src/brief.py              LLM prompts + deterministic templates
 src/validate.py           evidence validator
 src/report.py             Weekly Operations Review (Markdown + printable HTML)
+src/review.py             Operations Agent: extra tools, ranking, finalize/compose nodes
 src/pipeline.py           node logic (LangGraph-independent)
 src/graph.py              LangGraph wiring + LLM tool-calling loop
 scripts/generate_data.py  regenerates data/ and the answer key
 eval/                     evaluation questions and harness
 tests/                    pytest suites
 docs/DEMO_SCRIPT.md       classroom demo scenarios with expected outputs
+docs/DEPLOY_SIMONBB.md    deployment guide for the course server
+scripts/check_env.py      preflight check (packages, data, model name, tool calling)
+scripts/run_app.sh        start/stop/status of the app as a background process
+src/model_info.py         reads the real model name from the endpoint
 AGENTS.md                 rules for AI coding assistants working on this repo
 ```
 
@@ -171,6 +205,8 @@ python -m pytest
 |---|---|---|
 | `tests/test_scenarios.py` | data integrity, KPI math, every planted scenario detectable, no unplanned anomalies | pandas |
 | `tests/test_agent_logic.py` | router + guardrail, tools, diagnosis, simulator, validator, deterministic end-to-end flow | pandas |
+| `tests/test_review.py` | Operations Agent tools, ranking, gap-filling, rule-based review | pandas |
+| `tests/test_integration_review.py` | Operations Agent graph with a scripted **fake** LLM: tool loop, auto-completion, fallback, streaming | langgraph |
 | `tests/test_report_finance.py` | dollar math, decide briefs with validated dollars, weekly review content | pandas |
 | `tests/test_integration_graph.py` | LangGraph wiring with a **fake** LLM: tool loop, validation retry, fallbacks, every intent | langgraph, langchain-core |
 | `tests/test_app.py` | headless Streamlit UI (AppTest): pages render, buttons, guardrail | streamlit |
@@ -197,12 +233,13 @@ Results are written to `eval/results/` and shown on the About page.
 
 ## 10. Deployment on SimonBB
 
-1. In the SimonBB JupyterLab terminal, get the code: `git clone <repo-url>` (private repo:
-   use a fine-grained, read-only token), or upload the files.
-2. `cd clinicops-decision-agent && python -m pytest`
-3. `streamlit run app.py --server.port <assigned-port> --server.address 0.0.0.0`
-4. Open the app from the course application interface; check that the sidebar shows
-   **LLM available (simonbb)**.
+Step-by-step guide: [`docs/DEPLOY_SIMONBB.md`](docs/DEPLOY_SIMONBB.md). In short:
+
+```bash
+python scripts/check_env.py            # preflight: Python, packages, data, model, tool calling
+python -m pytest
+bash scripts/run_app.sh start <PORT>   # background process with logs in logs/streamlit.log
+```
 
 Model credentials are provided by the SimonBB environment and are never stored in this
 repository.

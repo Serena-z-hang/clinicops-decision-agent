@@ -16,12 +16,13 @@ import pandas as pd
 import streamlit as st
 
 from src import config as cfg
-from src import kpis, report, simulator, tools
+from src import kpis, report, review, simulator, tools
 from src.pipeline import run_deterministic
 
 ROOT = Path(__file__).resolve().parent
 MAX_AI_QUESTIONS = 20  # per browser session, protects the shared course model
-PAGES = ["Dashboard", "AI Operations Analyst", "What-if Simulator", "Weekly Review", "About & Method"]
+PAGES = ["Dashboard", "Operations Agent", "AI Operations Analyst", "What-if Simulator", "Weekly Review",
+         "About & Method"]
 EXAMPLES = [
     "What should the operations manager investigate first?",
     "Why did pediatric visits drop at Site 2 last week?",
@@ -50,6 +51,7 @@ st.markdown(
 .seg-title {font-weight: 700; font-size: 1.05rem;}
 .muted {color: #64748B; font-size: .88rem;}
 .kpi-change {font-size: .92rem; margin-top: 2px;}
+[data-testid="stHeaderActionElements"] {display: none;}
 .section-label {text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; color: #64748B;
                 font-weight: 700; margin: 6px 0 2px 0;}
 </style>
@@ -64,6 +66,17 @@ st.markdown(
 @st.cache_data(show_spinner=False)
 def load_data() -> dict:
     return kpis.load_data()
+
+
+@st.cache_data(show_spinner=False, ttl=3600)
+def model_description() -> str | None:
+    """Real model name from the endpoint's /models list (None if unavailable)."""
+    try:
+        from src.model_info import describe_model
+
+        return describe_model(timeout=4)
+    except Exception:
+        return None
 
 
 @st.cache_resource(show_spinner=False)
@@ -99,13 +112,40 @@ def cached_run(question: str, intent, site, dept, use_llm: bool) -> dict:
     return run_deterministic(question, load_data(), intent, site, dept)
 
 
+@st.cache_resource(show_spinner=False)
+def get_review_engine():
+    """(graph_module, llm_review_graph, rules_review_graph); graphs are None if LangGraph is missing."""
+    try:
+        from src import graph as G
+    except ImportError:
+        return None, None, None
+    try:
+        llm = G.make_llm()
+    except Exception:
+        llm = None
+    d = load_data()
+    return G, (G.build_review_graph(d, llm) if llm is not None else None), G.build_review_graph(d, None)
+
+
+@st.cache_resource(show_spinner=False)
+def review_cache() -> dict:
+    """Finished agent runs, shared across sessions, so a warmed-up demo replays instantly."""
+    return {}
+
+
 @st.cache_data(show_spinner=False)
 def cached_scan() -> list[dict]:
     return tools.scan_anomalies(load_data())["anomalies"]
 
 
-data = load_data()
+try:
+    data = load_data()
+except FileNotFoundError:
+    st.error("Data files not found in the `data/` folder. From the project root run "
+             "`python scripts/generate_data.py`, then refresh this page.")
+    st.stop()
 graph_module, llm_graph, rules_graph, engine_status = get_engine()
+MODEL_LABEL = model_description() if llm_graph is not None else None
 
 ss = st.session_state
 ss.setdefault("page", PAGES[0])
@@ -116,6 +156,11 @@ ss.setdefault("decisions", [])
 
 LAST_END = cfg.LAST_WEEK_START + timedelta(days=6)
 WEEK_LABEL = f"{cfg.LAST_WEEK_START:%b %d} – {LAST_END:%b %d, %Y}"
+
+
+def start_agent() -> None:
+    ss.page = "Operations Agent"
+    ss.agent_autorun = True
 
 
 def go_analyze(question: str, intent: str | None = None, site: str | None = None, dept: str | None = None):
@@ -147,6 +192,8 @@ with st.sidebar:
     st.divider()
     st.markdown(f"**Last week:** {WEEK_LABEL}")
     st.markdown(f"**Engine:** {engine_status}")
+    if MODEL_LABEL:
+        st.caption(f"Model: {MODEL_LABEL}")
     st.toggle("Use AI model", key="use_llm", value=True, disabled=llm_graph is None,
               help="Turn off to use the rule-based pipeline (same tools and data, template answers). "
                    "Useful as a demo backup if the course model is slow.")
@@ -285,6 +332,10 @@ def page_dashboard() -> None:
     hero("ClinicOps Decision Agent",
          "Find what changed, understand why, and decide what to do first, for a fictional "
          "tech-enabled outpatient network.")
+    cta1, cta2 = st.columns([1.3, 2.7])
+    cta1.button("🤖 Run the Operations Agent", type="primary", width="stretch", on_click=start_agent)
+    cta2.caption("The agent reviews last week on its own: it scans the network, investigates flagged clinics, "
+                 "simulates options and ranks what to fix first.")
 
     f1, f2 = st.columns(2)
     site = f1.selectbox("Site", ["All sites"] + cfg.SITES)
@@ -336,6 +387,186 @@ def page_dashboard() -> None:
     with st.expander("Weekly KPI table"):
         st.dataframe(readable_weekly(site, dept), hide_index=True, width="stretch")
 
+
+
+# ---------------------------------------------------------------------------
+# Page: Operations Agent (Stage 2)
+# ---------------------------------------------------------------------------
+STEP_ICONS = {"goal": "🎯", "agent": "🧠", "tool": "🔧", "finalize": "🧩", "compose": "📝", "validate": "🔎"}
+
+
+def step_line(t: dict) -> str:
+    icon = STEP_ICONS.get(t.get("step"), "•")
+    if t.get("step") == "tool":
+        args = ", ".join(f"{k}={v}" for k, v in (t.get("args") or {}).items())
+        who = " · *auto-completed*" if t.get("auto") else ""
+        return md_safe(f"{icon} `{t['tool']}({args})` → **{t.get('evidence_id') or 'error'}** {t['summary']}{who}")
+    if t.get("step") == "goal":
+        return md_safe(f"{icon} **Goal received:** {t['detail']}")
+    if t.get("step") == "agent":
+        return md_safe(f"{icon} **Agent:** {t['detail']}")
+    if t.get("step") == "validate":
+        return f"{icon} **Evidence check:** " + ("passed" if t["detail"] == "passed" else "warnings")
+    return md_safe(f"{icon} **{t['step'].title()}:** {t.get('detail', '')}")
+
+
+def review_loop_dot(res: dict) -> str:
+    agent_calls = res.get("tool_calls_made", 0)
+    auto = sum(1 for t in res.get("trace", []) if t.get("auto"))
+    used_llm = res.get("path", "") != "fallback"
+    on = f'fillcolor="{TEAL}", fontcolor="white", color="{TEAL}"'
+    off = 'fillcolor="#F1F5F9", fontcolor="#94A3B8", color="#E2E8F0"'
+    return "\n".join([
+        'digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.3;',
+        'node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, margin="0.18,0.08"];',
+        f'goal [label="Manager goal", {on}];',
+        f'agent [label="Agent (LLM)\\nplans next step", {on if used_llm else off}];',
+        f'tools [label="10 analytics tools\\n{agent_calls} calls by agent", {on if used_llm else off}];',
+        f'fin [label="Finalize\\n{auto} steps auto-completed", {on}];',
+        f'comp [label="Compose brief", {on}]; val [label="Validate\\nnumbers + evidence IDs", {on}];',
+        'goal -> agent; agent -> tools [label=" call", fontsize=9]; tools -> agent [label=" result", fontsize=9];',
+        'agent -> fin [label=" DONE", fontsize=9]; fin -> comp -> val;}',
+    ])
+
+
+def priority_matrix(rows: list[dict]):
+    df = pd.DataFrame([{"Segment": r["segment"], "Urgency (0-5)": r["urgency_score"],
+                        "Revenue at risk ($/wk)": r["revenue_at_risk_per_week"], "Priority": r["priority_score"],
+                        "Rank": f"#{r['rank']}"} for r in rows])
+    y_max = max(1, float(df["Revenue at risk ($/wk)"].max())) * 1.3
+    base = alt.Chart(df).encode(
+        x=alt.X("Urgency (0-5):Q", scale=alt.Scale(domain=[-0.5, 6.5]), axis=alt.Axis(values=[0, 1, 2, 3, 4, 5])),
+        y=alt.Y("Revenue at risk ($/wk):Q", scale=alt.Scale(domain=[-0.08 * y_max, y_max])),
+    )
+    pts = base.mark_circle(opacity=0.85, color=TEAL).encode(
+        size=alt.Size("Priority:Q", scale=alt.Scale(range=[300, 1800]), legend=None),
+        tooltip=["Segment", "Urgency (0-5)", "Revenue at risk ($/wk)", "Priority"])
+    labels = base.mark_text(dy=-26, fontSize=12, fontWeight="bold").encode(text="Segment:N")
+    return (pts + labels).properties(height=300)
+
+
+def run_agent_live(goal: str) -> dict:
+    G, llm_graph, rules_graph = get_review_engine()
+    use_llm = bool(ss.get("use_llm", True)) and llm_graph is not None
+    key = (goal.strip(), use_llm)
+    cache = review_cache()
+    if key in cache:
+        st.toast("Replayed a finished run (cached).")
+        return cache[key]
+    shown = 0
+    with st.status("Agent is working on the goal…", expanded=True) as status:
+        if G is None:
+            result = review.run_review_deterministic(data, goal)
+            for t in result["trace"]:
+                st.markdown(step_line(t))
+        else:
+            graph = llm_graph if use_llm else rules_graph
+            result = None
+            for _, state in G.stream_review(graph, goal):
+                for t in state["trace"][shown:]:
+                    st.markdown(step_line(t))
+                shown = len(state["trace"])
+                result = state
+            result = dict(result)
+            result.pop("messages", None)
+        status.update(label="Review complete", state="complete", expanded=False)
+    result["engine"] = "LLM agent" if use_llm else "Rule-based"
+    result["asked_at"] = datetime.now().strftime("%Y-%m-%d %H:%M")
+    cache[key] = result
+    return result
+
+
+def page_agent() -> None:
+    hero("Operations Agent",
+         "Give the agent a goal. It plans its own steps, calls analytics tools, simulates options and ranks "
+         "what to fix first. Python computes every number; you make the decision.")
+    goal = st.text_area("Goal for the agent", value=review.DEFAULT_GOAL, height=80)
+    b1, b2 = st.columns([1, 3])
+    clicked = b1.button("Run the agent", type="primary", width="stretch")
+    b2.caption("Try other goals, e.g. *Find the clinic where patients are waiting longest and how to fix it.* "
+               + ("" if llm_graph is not None else "Rule-based mode: steps run automatically without the AI model."))
+    if clicked or ss.pop("agent_autorun", False):
+        if ss.ai_count >= MAX_AI_QUESTIONS:
+            st.warning(f"Session limit of {MAX_AI_QUESTIONS} AI requests reached. Refresh the page to start over.")
+        else:
+            ss.ai_count += 1
+            ss.review_result = run_agent_live(goal)
+
+    res = ss.get("review_result")
+    if not res:
+        st.info("Press **Run the agent** to watch it work step by step.")
+        return
+
+    auto = sum(1 for t in res["trace"] if t.get("auto"))
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Tool calls by the agent", res.get("tool_calls_made", 0), border=True)
+    m2.metric("Steps auto-completed", auto, border=True)
+    m3.metric("Evidence items", len(res["evidence"]), border=True)
+    m4.metric("Evidence check", "Passed" if res["validation"]["passed"] else "Warnings", border=True)
+    st.caption(f"Engine: {res.get('engine')} · evidence path: `{res.get('path')}` · written by: "
+               f"`{res.get('answer_source')}`" + (f" · LLM note: {res['llm_error']}" if res.get("llm_error") else ""))
+
+    rows = res["ranking"]["ranking"]
+    st.subheader("What to fix first")
+    left, right = st.columns([1.25, 1])
+    with left:
+        for r in rows:
+            with st.container(border=True):
+                st.markdown(f"<span class='sev' style='background:{TEAL}'>#{r['rank']}</span>"
+                            f"<span class='seg-title'>{r['segment']}</span> · {r['driver']}",
+                            unsafe_allow_html=True)
+                st.progress(min(1.0, r["priority_score"] / 10),
+                            text=f"Priority {r['priority_score']}/10 = urgency {r['urgency_score']} + impact {r['impact_score']}")
+                lines = []
+                if r["revenue_at_risk_per_week"]:
+                    lines.append(f"Revenue at risk: **{_money(r['revenue_at_risk_per_week'])}/wk** (illustrative)")
+                bn, bo = r["best_net_option"], r["best_operational_option"]
+                if bo and "access" in r["driver"].lower():
+                    lines.append(f"Largest access gain: **{bo['option']}** → lead time {bo['lead_time_after_days']} days")
+                if bn:
+                    lines.append(f"Best net impact: **{bn['option']}** ({_money(bn['net_impact_per_week'])}/wk)")
+                if bo and "access" not in r["driver"].lower() and bn and bo["option"] != bn["option"]:
+                    lines.append(f"Most visits recovered: **{bo['option']}** ({bo['visits_recovered']:+})")
+                st.markdown(md_safe("  \n".join(lines)))
+    with right:
+        st.altair_chart(priority_matrix(rows))
+        st.caption("Priority matrix: right = more urgent (bigger change vs baseline); up = more weekly revenue "
+                   "at risk (illustrative). Bubble size = priority score.")
+
+    st.subheader("How the agent loop ran")
+    st.graphviz_chart(review_loop_dot(res))
+    st.caption("Teal = parts that ran in this review. In rule-based mode the LLM boxes stay grey and every step "
+               "is auto-completed by Python.")
+
+    st.subheader("Agent brief")
+    with st.container(border=True):
+        st.markdown(md_safe(res["answer"]))
+
+    with st.container(border=True):
+        st.markdown("**Manager decision** (human-in-the-loop): the agent recommends, you decide.")
+        choices = [f"{r['segment']}: {(r['best_net_option'] or r['best_operational_option'] or {}).get('option', 'review further')}"
+                   for r in rows] + ["Defer / need more information"]
+        rid = res.get("asked_at", "")
+        choice = st.radio("Approve the first action", choices, key=f"agent_choice-{rid}")
+        note = st.text_input("Note (owner, timing, follow-up)", key=f"agent_note-{rid}")
+        if st.button("Record decision", key=f"agent_record-{rid}"):
+            seg, _, opt = choice.partition(": ")
+            ss.decisions.append({"time": datetime.now().strftime("%Y-%m-%d %H:%M"), "segment": seg,
+                                 "option": opt or choice, "note": note})
+            st.success("Decision recorded. It appears in the Weekly Review.")
+
+    with st.expander(f"Agent execution trace ({len(res['trace'])} steps)"):
+        for t in res["trace"]:
+            st.markdown(step_line(t))
+    with st.expander(f"Interaction log ({len(res['interactions'])} events: user↔agent, agent↔tool)"):
+        st.dataframe(pd.DataFrame(res["interactions"]), hide_index=True, width="stretch")
+        st.download_button("Download interaction log (JSON)",
+                           json.dumps(res["interactions"], indent=2, default=str),
+                           file_name="clinicops_agent_interactions.json", mime="application/json")
+    with st.expander(f"Evidence ({len(res['evidence'])} tool outputs)"):
+        for item in res["evidence"]:
+            st.markdown(md_safe(f"**[{item['evidence_id']}] {item['tool']}** · args: `{item.get('args')}`"))
+            st.json({k: v for k, v in item.items() if k not in ("evidence_id", "tool", "args")}, expanded=False)
 
 # ---------------------------------------------------------------------------
 # Page: AI Operations Analyst
@@ -668,6 +899,10 @@ def page_about() -> None:
     st.caption("Meaningful change: counts/days ≥ 10% relative; rates ≥ 3 percentage points. "
                + cfg.FINANCE["label"])
 
+    st.subheader("System status")
+    st.markdown(f"- **Engine:** {engine_status}\n- **Model:** {MODEL_LABEL or 'not connected (rule-based mode)'}\n"
+                f"- **Framework:** LangGraph + LangChain · Streamlit")
+
     st.subheader("Evaluation")
     summary_path = ROOT / "eval" / "results" / "summary.json"
     if summary_path.exists():
@@ -683,5 +918,5 @@ def page_about() -> None:
     st.caption("All data is synthetic. Results describe performance on planted test scenarios, not real-world impact.")
 
 
-{"Dashboard": page_dashboard, "AI Operations Analyst": page_analyst, "What-if Simulator": page_simulator,
+{"Dashboard": page_dashboard, "Operations Agent": page_agent, "AI Operations Analyst": page_analyst, "What-if Simulator": page_simulator,
  "Weekly Review": page_weekly_review, "About & Method": page_about}[ss.page]()

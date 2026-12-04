@@ -14,6 +14,27 @@ Scenarios 1–4 once. Results are cached per question, so the live demo responds
 
 ---
 
+## Recommended live-demo order (4 minutes, talk while clicking)
+
+1. **Problem (20 s):** weekly ops review: what changed, why, what first. Link to hospital BA internship.
+2. **Dashboard (30 s):** heatmap + flagged list (Scenario 1).
+3. **Run the Operations Agent (60–90 s):** Dashboard button → watch the live trace: it scans,
+   picks clinics, calls tools, looks up the playbook, simulates, ranks. Point out tool calls by
+   the agent vs auto-completed steps.
+4. **Evidence + drivers (30 s):** priority cards; Site 2 utilization did *not* fall (capacity, not efficiency).
+5. **Prioritize (20 s):** priority matrix: #1 Site 1 / Primary Care, restore reminders, $5,550/wk.
+6. **Simulate (20 s):** What-if: backfilling Site 2 recovers 63 visits but −$605/wk.
+7. **Business value (20 s):** record the decision → Weekly Review → AI recommends, manager decides.
+
+> Only show steps 3's "tool calls by the agent" live on SimonBB (LLM mode). In rule-based mode
+> the trace shows auto-completed steps and the Agent box stays grey; say so if asked.
+
+**Expected agent ranking (any engine):** #1 Site 1 / Primary Care (7.8/10), #2 Site 2 /
+Pediatrics (6.0), #3 Site 3 / Pediatrics (3.9). Not flagged: Site 1 / Pediatrics, Site 2 /
+Primary Care, Site 3 / Primary Care. The exact tools the LLM chooses can differ run to run.
+
+---
+
 ## Scenario 1 — "Where should I look first?" (Dashboard, ~30 s)
 
 **Action:** open **Dashboard** (All sites / All departments).

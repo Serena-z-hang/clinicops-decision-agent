@@ -14,6 +14,16 @@ from src import kpis
 from src.simulator import SLOTS_PER_SESSION, simulate, state_from_kpis
 from src.tools import EvidenceStore, baseline_kpis
 
+# Which driver each playbook option belongs to (used by the agent's simulate tool).
+OPTION_DRIVER = {
+    "backfill_full": "capacity_reduction", "backfill_partial": "capacity_reduction",
+    "no_action_monitor": "capacity_reduction",
+    "restore_reminders": "no_show_spike", "manual_reminder_calls": "no_show_spike",
+    "targeted_overbooking": "no_show_spike",
+    "restore_template": "new_patient_access", "partial_template_restore": "new_patient_access",
+    "add_new_patient_sessions": "new_patient_access",
+}
+
 DRIVER_LABELS = {
     "capacity_reduction": "Provider capacity reduction",
     "no_show_spike": "No-show rate increase",
@@ -85,13 +95,13 @@ def candidate_options(driver: dict, data: dict, site: str, department: str) -> l
     if kind == "capacity_reduction":
         lost = driver["slots_lost"]
         return [
-            {"name": "Backfill with float-provider sessions",
+            {"id": "backfill_full", "name": "Backfill with float-provider sessions",
              "levers": {"add_slots": lost},
              "cost_note": f"{round(lost / SLOTS_PER_SESSION, 1)} extra provider sessions"},
-            {"name": "Partial backfill (half of lost capacity)",
+            {"id": "backfill_partial", "name": "Partial backfill (half of lost capacity)",
              "levers": {"add_slots": lost // 2},
              "cost_note": f"{round((lost // 2) / SLOTS_PER_SESSION, 1)} extra provider sessions"},
-            {"name": "No action (absence is temporary); monitor backlog",
+            {"id": "no_action_monitor", "name": "No action (absence is temporary); monitor backlog",
              "levers": {},
              "cost_note": "No extra cost; lost visits are deferred, not recovered"},
         ]
@@ -99,27 +109,27 @@ def candidate_options(driver: dict, data: dict, site: str, department: str) -> l
         current_rate, base_rate = cur["no_show_rate"], base["no_show_rate"]
         calls_hours = round(cur["booked"] * 4 / 60, 1)  # ~4 minutes per reminder call
         return [
-            {"name": "Restore automated reminders",
+            {"id": "restore_reminders", "name": "Restore automated reminders",
              "levers": {"no_show_target": base_rate},
              "cost_note": "Depends on vendor/IT fix; no clinical capacity needed"},
-            {"name": "Manual reminder calls until the system is fixed",
+            {"id": "manual_reminder_calls", "name": "Manual reminder calls until the system is fixed",
              "levers": {"no_show_target": current_rate - 0.5 * (current_rate - base_rate),
                         "staff_hours": calls_hours},
              "cost_note": f"About {calls_hours} staff hours per week (assumes calls close half the gap)"},
-            {"name": "Targeted overbooking (10% of capacity)",
+            {"id": "targeted_overbooking", "name": "Targeted overbooking (10% of capacity)",
              "levers": {"overbook_pct": 0.10},
              "cost_note": "No extra staff; risk of crowding if more patients show than expected"},
         ]
     if kind == "new_patient_access":
         gap = max(0, round(base["new_patient_slots"]) - cur["new_patient_slots"])
         return [
-            {"name": "Restore the previous new-patient template",
+            {"id": "restore_template", "name": "Restore the previous new-patient template",
              "levers": {"shift_to_new": gap},
              "cost_note": f"{gap} return-visit slots per week converted back to new-patient slots"},
-            {"name": "Partial restore (half of the gap)",
+            {"id": "partial_template_restore", "name": "Partial restore (half of the gap)",
              "levers": {"shift_to_new": gap // 2},
              "cost_note": f"{gap // 2} return-visit slots per week converted"},
-            {"name": "Add dedicated new-patient sessions",
+            {"id": "add_new_patient_sessions", "name": "Add dedicated new-patient sessions",
              "levers": {"add_new_slots": 2 * SLOTS_PER_SESSION},
              "cost_note": "2 extra provider sessions per week; no return-visit slots lost"},
         ]

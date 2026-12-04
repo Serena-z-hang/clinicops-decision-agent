@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from pathlib import Path
 from typing import Any, TypedDict
 
@@ -52,6 +53,11 @@ class AgentState(TypedDict, total=False):
     compose_attempts: int
     messages: list
     tool_calls_made: int
+    goal: str
+    interactions: list
+    ranking: Any
+    started_at: float
+    finished_at: str
 
 
 # ---------------------------------------------------------------------------
@@ -204,3 +210,149 @@ def run(graph, question: str, intent: str | None = None, site: str | None = None
     result = graph.invoke(state, config={"recursion_limit": 40})
     result.pop("messages", None)  # LangChain message objects are not needed by the UI
     return result
+
+
+# ===========================================================================
+# Stage 2: Operations Agent (goal-driven weekly review)
+# ===========================================================================
+REVIEW_AGENT_PROMPT = """You are an operations analyst AGENT for a FICTIONAL outpatient clinic network
+(sites: {sites}; departments: {departments}). Data is synthetic. Operations only, never clinical advice.
+
+The operations manager's goal: "{goal}"
+"Last week" means the week starting {last_week}.
+
+You decide which tools to call and in what order. A thorough review usually:
+- finds where KPIs changed across the network,
+- investigates each flagged clinic segment with evidence (comparisons, capacity, no-shows, access, events),
+- identifies the likely driver for each flagged segment,
+- looks up the operations playbook for each driver and simulates the options worth considering,
+- ranks the actions with rank_actions.
+Skip segments that were not flagged unless the goal asks about them. You may call several tools in one turn.
+Budget: at most {max_calls} tool calls. Never invent numbers; rely only on tool results.
+When rank_actions has been called after your last simulation, reply with the single word DONE."""
+
+
+def _fn(name: str, description: str, props: dict | None = None, required: list | None = None) -> dict:
+    return {"type": "function", "function": {"name": name, "description": description,
+            "parameters": {"type": "object", "properties": props or {}, "required": required or []}}}
+
+
+def review_tool_specs() -> list[dict]:
+    from src import review
+
+    seg = {"site": {"type": "string", "enum": cfg.SITES},
+           "department": {"type": "string", "enum": cfg.DEPARTMENTS}}
+    return [
+        _fn("scan_anomalies", "Network-wide scan: meaningful week-over-week KPI changes in the unfavorable "
+            "direction for every site/department, ranked by size vs baseline."),
+        *TOOL_SPECS,
+        _fn("diagnose_segment", "Driver analysis for one segment (capacity reduction, no-show spike, new-patient "
+            "access bottleneck) plus weekly visit revenue at risk.", seg, ["site", "department"]),
+        _fn("lookup_playbook", "Operations playbook: standard interventions for a driver.",
+            {"driver": {"type": "string", "enum": review.DRIVERS}}, ["driver"]),
+        _fn("simulate_intervention", "Simulate one playbook option for one segment: projected visits, lead time, "
+            "revenue, cost and net impact per week (illustrative $).",
+            {**seg, "option_id": {"type": "string", "enum": review.OPTION_IDS}}, ["site", "department", "option_id"]),
+        _fn("rank_actions", "Rank flagged segments by urgency + business impact using the simulations so far."),
+    ]
+
+
+def build_review_graph(data: dict, llm: Any = None):
+    """Compile the Operations Agent graph. llm=None -> rule-based review."""
+    from src import review
+
+    llm_tools = llm.bind_tools(review_tool_specs()) if llm is not None else None
+
+    def start(state: dict) -> dict:
+        return {"interactions": review.log_interaction(state, "user→agent", state["goal"]),
+                "trace": state["trace"] + [{"step": "goal", "detail": state["goal"]}]}
+
+    def agent(state: dict) -> dict:
+        msgs = list(state.get("messages") or [])
+        if not msgs:
+            msgs = [SystemMessage(content=REVIEW_AGENT_PROMPT.format(
+                        sites=", ".join(cfg.SITES), departments=", ".join(cfg.DEPARTMENTS), goal=state["goal"],
+                        last_week=cfg.LAST_WEEK_START.isoformat(), max_calls=review.MAX_REVIEW_TOOL_CALLS)),
+                    HumanMessage(content=state["goal"])]
+        if llm_tools is None:
+            return {"messages": msgs, "llm_error": "LLM not configured (rule-based mode)",
+                    "trace": state["trace"] + [{"step": "agent", "detail": "skipped: no LLM (rule-based mode)"}]}
+        t0 = time.time()
+        try:
+            ai = llm_tools.invoke(msgs)
+        except Exception as exc:
+            err = f"{type(exc).__name__}: {exc}"[:200]
+            return {"messages": msgs, "llm_error": err, "trace": state["trace"] + [{"step": "agent", "detail": f"error: {err}"}]}
+        calls = [f"{c['name']}({', '.join(f'{k}={v}' for k, v in (c.get('args') or {}).items())})"
+                 for c in (getattr(ai, "tool_calls", None) or [])]
+        note = "decided to call: " + "; ".join(calls) if calls else "finished planning"
+        return {"messages": msgs + [ai],
+                "interactions": review.log_interaction(state, "agent (LLM)", note, latency_s=round(time.time() - t0, 2)),
+                "trace": state["trace"] + [{"step": "agent", "detail": note}]}
+
+    def agent_next(state: dict) -> str:
+        msgs = state.get("messages") or []
+        last = msgs[-1] if msgs else None
+        if isinstance(last, AIMessage) and last.tool_calls and state.get("tool_calls_made", 0) < review.MAX_REVIEW_TOOL_CALLS:
+            return "tools"
+        return "finalize"
+
+    def run_tools(state: dict) -> dict:
+        store = EvidenceStore(state["evidence"])
+        made, replies = state.get("tool_calls_made", 0), []
+        trace, interactions = list(state["trace"]), list(state["interactions"])
+        for call in state["messages"][-1].tool_calls:
+            args = dict(call.get("args") or {})
+            if made >= review.MAX_REVIEW_TOOL_CALLS:
+                rec = {"error": "Tool call budget reached. Reply DONE."}
+            else:
+                rec = review.run_review_tool(call["name"], data, store, args)
+                made += 1
+            trace.append(review.trace_tool(state, rec, call["name"], args, auto=False))
+            interactions.append({"t": round(time.time() - state.get("started_at", time.time()), 2),
+                                 "type": "agent→tool", "content": f"{call['name']}({args}) → "
+                                 f"{rec.get('evidence_id', 'error')}: {review.summarize(rec)}"})
+            replies.append(ToolMessage(content=json.dumps(rec, default=str)[:4000], tool_call_id=call["id"]))
+        return {"messages": state["messages"] + replies, "evidence": store.as_list(), "tool_calls_made": made,
+                "trace": trace, "interactions": interactions}
+
+    g = StateGraph(AgentState)
+    g.add_node("start", start)
+    g.add_node("agent", agent)
+    g.add_node("tools", run_tools)
+    g.add_node("finalize", lambda s: review.finalize_node(s, data))
+    g.add_node("compose", lambda s: review.compose_review_node(s, data, llm))
+    g.add_node("validate", lambda s: review.validate_review_node(s, data))
+    g.add_edge(START, "start")
+    g.add_edge("start", "agent")
+    g.add_conditional_edges("agent", agent_next, {"tools": "tools", "finalize": "finalize"})
+    g.add_edge("tools", "agent")
+    g.add_edge("finalize", "compose")
+    g.add_edge("compose", "validate")
+    g.add_conditional_edges("validate", review.after_validate, {"retry": "compose", "done": END})
+    return g.compile()
+
+
+def review_initial_state(goal: str | None = None) -> dict:
+    from src import review
+
+    return review.initial_review_state(goal or review.DEFAULT_GOAL)
+
+
+def stream_review(graph, goal: str | None = None):
+    """Yield (node_name, merged_state) after each node, for a live trace in the UI."""
+    state = review_initial_state(goal)
+    for update in graph.stream(state, config={"recursion_limit": 80}, stream_mode="updates"):
+        for node, upd in update.items():
+            if upd:
+                state.update(upd)
+            yield node, state
+
+
+def run_review(graph, goal: str | None = None) -> dict:
+    state = None
+    for _, state in stream_review(graph, goal):
+        pass
+    state = dict(state)
+    state.pop("messages", None)
+    return state

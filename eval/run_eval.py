@@ -83,6 +83,28 @@ def main() -> None:
         print(f"{'PASS' if s['passed'] else 'FAIL'}  {item['id']:4} {elapsed:6.2f}s  "
               f"intent={res.get('intent')}  path={res.get('path')}  source={res.get('answer_source')}")
 
+    # --- Operations Agent (goal-driven review) --------------------------------
+    from src import review as R
+
+    expected_order = ["Site 1 / Primary Care", "Site 2 / Pediatrics", "Site 3 / Pediatrics"]
+    t0 = time.perf_counter()
+    try:
+        if args.mode == "llm":
+            rev = G.run_review(G.build_review_graph(data, llm))
+        else:
+            rev = R.run_review_deterministic(data)
+        review_row = {
+            "ranking": [r["segment"] for r in rev["ranking"]["ranking"]],
+            "ranking_correct": [r["segment"] for r in rev["ranking"]["ranking"]] == expected_order,
+            "path": rev["path"], "agent_tool_calls": rev.get("tool_calls_made", 0),
+            "auto_completed_steps": sum(1 for t in rev["trace"] if t.get("auto")),
+            "evidence_check_passed": rev["validation"]["passed"], "answer_source": rev["answer_source"],
+            "seconds": round(time.perf_counter() - t0, 2), "error": None,
+        }
+    except Exception as exc:
+        review_row = {"error": f"{type(exc).__name__}: {exc}", "ranking_correct": False}
+    print(f"\nOperations Agent review: {review_row}")
+
     def rate(key: str) -> str | None:
         vals = [r[key] for r in rows if key in r]
         return f"{sum(vals)}/{len(vals)}" if vals else None
@@ -101,6 +123,10 @@ def main() -> None:
         "investigations_answered_by_llm_agent": f"{sum(r['path'] == 'llm_agent' for r in investigate)}/{len(investigate)}",
         "answers_written_by_llm": f"{sum(r['answer_source'] == 'llm' for r in rows)}/{len(rows)}",
         "avg_seconds": round(sum(r["seconds"] for r in rows) / len(rows), 2),
+        "agent_review_ranking_correct": review_row.get("ranking_correct"),
+        "agent_review_path": review_row.get("path"),
+        "agent_review_tool_calls_by_agent": review_row.get("agent_tool_calls"),
+        "agent_review_auto_completed_steps": review_row.get("auto_completed_steps"),
         "note": "Synthetic data with planted scenarios. Measures agreement with the answer key, not real-world impact.",
     }
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
