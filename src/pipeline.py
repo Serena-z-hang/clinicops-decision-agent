@@ -15,6 +15,7 @@ import re
 from typing import Any
 
 from src import brief, decision, tools
+from src import config as cfg
 from src.router import OFF_TOPIC_TEXT, REFUSAL_TEXT, route_question
 from src.tools import EvidenceStore
 from src.validate import validate_answer
@@ -84,7 +85,7 @@ def route_node(state: dict, data: dict) -> dict:
     else:
         r = route_question(state["question"])
         intent, site, dept, metric = r.intent, r.site, r.department, r.metric
-        note = f"Rule-based route: {r.reason}" + (f" (matched {r.matched[:3]})" if r.matched else "")
+        note = f"Rule-based route: {r.reason}."
 
     if intent in ("investigate", "decide"):
         site, dept, seg_note = resolve_segment(data, intent, site, dept, metric)
@@ -112,9 +113,14 @@ def refuse_node(state: dict, data: dict) -> dict:
 
 
 def clarify_node(state: dict, data: dict) -> dict:
-    if "unknown site" in state.get("route_note", ""):
+    note = state.get("route_note", "")
+    if "unknown site" in note:
         msg = ("That site is not in this network. Available sites: Site 1, Site 2, Site 3; "
                "departments: Pediatrics, Primary Care.")
+    elif "outside data range" in note:
+        msg = (f"The data covers {cfg.DATA_START:%b %d} – {cfg.DATA_END:%b %d, %Y} only, so I can't answer "
+               f"for that period, and I don't forecast future weeks. Try a week in that range; last week is "
+               f"{cfg.LAST_WEEK_START:%b %d} – {cfg.DATA_END:%b %d, %Y}.")
     else:
         msg = ("Please name a site and department, for example *Site 3 Primary Care*. "
                "No matching anomaly was found to infer it automatically.")
@@ -217,6 +223,18 @@ def compose_node(state: dict, data: dict, llm: Any = None) -> dict:
 
 def validate_node(state: dict, data: dict) -> dict:
     result = validate_answer(state["answer"], state["evidence"])
+    if (not result["passed"] and state.get("answer_source") == "llm"
+            and state.get("compose_attempts", 0) > MAX_COMPOSE_RETRIES):
+        # The rewrite also failed: never show an unvalidated LLM draft. Use the template,
+        # which is built only from tool outputs, and say so in the trace.
+        store = EvidenceStore(state["evidence"])
+        answer = _template_answer(state, data, store)
+        fallback = validate_answer(answer, store.as_list())
+        reason = "LLM draft failed validation after one rewrite; replaced with template"
+        return {"answer": answer, "answer_source": "template", "llm_error": reason, "evidence": store.as_list(),
+                "validation": fallback,
+                "trace": _trace(state, "validate", {"llm_draft": result, "fallback": reason,
+                                                     "template_passed": fallback["passed"]})}
     return {"validation": result, "trace": _trace(state, "validate", "passed" if result["passed"] else result)}
 
 

@@ -424,7 +424,7 @@ def review_loop_dot(res: dict) -> str:
         'node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, margin="0.18,0.08"];',
         f'goal [label="Manager goal", {on}];',
         f'agent [label="Agent (LLM)\\nplans next step", {on if used_llm else off}];',
-        f'tools [label="10 analytics tools\\n{agent_calls} calls by agent", {on if used_llm else off}];',
+        f'tools [label="11 analytics tools\\n{agent_calls} calls by agent", {on if used_llm else off}];',
         f'chk [label="Self-check\\nfind gaps", {on if res.get("reflections") else off}];',
         f'fin [label="Finalize\\n{auto} steps auto-completed", {on}];',
         f'comp [label="Compose brief", {on}]; val [label="Validate\\nnumbers + evidence IDs", {on}];',

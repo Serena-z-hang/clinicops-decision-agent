@@ -176,8 +176,8 @@ def simulate(
             "slots and cannot fall below the baseline lead time "
             f"({round(state.baseline_new_patient_lead_time, 1)} days).",
             f"One provider session = {SLOTS_PER_SESSION} slots.",
-            f"Dollar figures use illustrative assumptions: ${rpv} revenue per visit, "
-            f"${session_cost} per provider session, ${hour_cost} per staff hour.",
+            f"Dollar figures use illustrative assumptions: ${rpv:,.0f} revenue per visit, "
+            f"${session_cost:,.0f} per provider session, ${hour_cost:,.0f} per staff hour.",
         ],
         "inputs": asdict(state),
     }

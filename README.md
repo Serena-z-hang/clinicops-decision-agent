@@ -11,19 +11,58 @@ final call.**
 > records, no PHI, no employer information. This is an operations analytics demo; it
 > gives no clinical, diagnostic or treatment advice.
 
-<!-- TODO: add a demo GIF or screenshot here -->
+![Dashboard: network KPIs, where things changed, and flagged clinics](docs/images/dashboard.png)
+
+## At a glance
+
+Every week, an outpatient operations manager needs three answers: **what changed, why,
+and what to fix first.** A dashboard answers the first. ClinicOps answers all three, with
+evidence, and leaves the decision to the manager.
+
+**1. Give the agent a goal, not steps.** The Operations Agent (Qwen3-32B in a LangGraph
+loop) chooses its own analysis tools. In the run below it made 14 tool calls, Python had to
+fill in 0 steps, and every number in the brief passed the evidence check.
+
+![Operations Agent: goal, tool calls, evidence check](docs/images/operations-agent.png)
+
+**2. Get a ranked action list.** Priority = urgency (0–5) + financial impact (0–5). Site 1
+Primary Care ranks first: restoring automated reminders is estimated to bring back about
+30 visits a week (illustrative dollars).
+
+![What to fix first: ranked segments and urgency vs revenue at risk](docs/images/what-to-fix-first.png)
+
+**3. Ask why.** The AI Operations Analyst investigates one question with Python tools and
+cites evidence. It reports the reminder outage as a *likely driver*, not a proven cause.
+
+![AI Operations Analyst: Site 1 no-show investigation with evidence check](docs/images/analyst-site1.png)
+
+**4. Compare options and decide.** The weekly review lists simulated options side by side;
+the manager records the decision.
+
+![Weekly Review: simulated options for Site 1](docs/images/weekly-review-options.png)
+
+**5. Check it.** A known-answer evaluation with the real model: 16/16 questions passed.
+
+![Evaluation results on the About page](docs/images/evaluation.png)
+
+*Screenshots from the live app on SimonBB, December 2026. All data is synthetic.*
 
 ---
 
 ## Why I built this
 
-Before graduate school I worked as a Business Analyst intern at a hospital, mapping
-operational processes, interviewing stakeholders and writing requirements for digital
-improvements. I also worked on a healthcare product innovation project. I saw how much
-of an operations manager's week goes into finding out *what changed* before anyone can
-decide *what to do*. This prototype is my attempt to combine that operations experience
-with the analytics and agentic AI skills from my MS in Business Analytics. It is a
-prototype on synthetic data, not a deployed hospital system.
+Before graduate school I was a Business Analyst intern at a children's hospital. I took
+part in more than forty interviews with clinicians and patients' families, mapped the
+intake, screening and rehabilitation workflows, identified bottlenecks in intake and
+treatment scheduling, and turned them into requirements for a digital patient management
+and tracking system. I also worked on a healthcare product innovation project.
+
+In that work, operational problems were found one interview at a time. This prototype
+explores how an AI agent could take on part of that analysis on a weekly basis: find
+*what changed*, investigate *why*, and rank *what to fix first*, while the manager keeps
+the final decision. It combines that operations experience with the analytics and
+agentic AI skills from my MS in Business Analytics. It is a prototype on synthetic data,
+not a deployed hospital system, and its scenarios are not taken from that hospital.
 
 ## 1. Business problem and value
 
@@ -53,7 +92,7 @@ Today this takes manual data pulls and judgment calls. ClinicOps Decision Agent:
 
 | Page | What the user gets |
 |---|---|
-| **Operations Agent** | Give the agent a goal ("review last week and recommend what to fix first"). It plans its own steps, calls 10 analytics tools, simulates playbook options and ranks actions by urgency + business impact. Live execution trace, priority matrix, interaction log (user↔agent, agent↔tool) and manager approval |
+| **Operations Agent** | Give the agent a goal ("review last week and recommend what to fix first"). It plans its own steps, calls 11 analytics tools, simulates playbook options and ranks actions by urgency + business impact. Live execution trace, priority matrix, interaction log (user↔agent, agent↔tool) and manager approval |
 | **Dashboard** | KPI cards, a site × department heatmap of what got worse, severity-coded anomaly cards with **Investigate** / **Recommend actions** buttons, and a trend chart with the normal range shaded |
 | **AI Operations Analyst** | Free-text questions or button actions; an agent selects analytical tools and writes a brief with evidence IDs; automatic evidence check; a **live workflow graph** highlighting the steps the agent took; option charts with illustrative dollar impact; manager decision; downloadable brief |
 | **What-if Simulator** | Sliders for capacity, new-patient slots, slot conversion, no-show rate, overbooking and staff hours; adjustable financial assumptions; before/after charts |
@@ -67,7 +106,7 @@ Today this takes manual data pulls and judgment calls. ClinicOps Decision Agent:
 ```mermaid
 flowchart LR
     G[Manager goal] --> A[Agent: LLM plans next step]
-    A -- tool call --> T[10 tools: scan_anomalies, compare_periods, capacity_check,<br/>no_show_breakdown, new_patient_access, event_lookup, get_kpi_summary,<br/>diagnose_segment, lookup_playbook, simulate_intervention, rank_actions]
+    A -- tool call --> T[11 tools: scan_anomalies, compare_periods, capacity_check,<br/>no_show_breakdown, new_patient_access, event_lookup, get_kpi_summary,<br/>diagnose_segment, lookup_playbook, simulate_intervention, rank_actions]
     T -- result + evidence ID --> A
     A -- DONE --> S{Self-check: gaps?}
     S -- gaps listed, once --> A
@@ -214,6 +253,7 @@ python -m pytest
 | `tests/test_report_finance.py` | dollar math, decide briefs with validated dollars, weekly review content | pandas |
 | `tests/test_integration_graph.py` | LangGraph wiring with a **fake** LLM: tool loop, validation retry, fallbacks, every intent | langgraph, langchain-core |
 | `tests/test_app.py` | headless Streamlit UI (AppTest): pages render, buttons, guardrail | streamlit |
+| `tests/test_p1_fixes.py` | out-of-range dates get a clear message; failed LLM briefs fall back to the template | pandas |
 
 Suites whose libraries are missing are skipped automatically.
 
@@ -233,7 +273,20 @@ Results are written to `eval/results/` and shown on the About page.
 `--mode rules` is only a self-check (templates and answer key share rules); report
 `--mode llm` results.
 
-<!-- TODO: paste the LLM-mode summary here after running it. -->
+**Latest LLM-mode run** (Qwen3-32B on SimonBB, 2026-12-05):
+
+| Metric | Result |
+|---|---|
+| Questions passed (route, segment, expected findings, no forbidden claims, evidence check) | 16/16 |
+| Investigations completed through LLM tool calling (no fallback) | 7/7 |
+| Generated briefs passing the automated evidence check | 12/12 |
+| Forbidden claims (e.g., "utilization declined" in scenario A, causal claims) | 0 |
+| Operations Agent review: ranking correct | yes |
+| Operations Agent review: tool calls by the agent / steps auto-completed by Python | 14 / 0 (after 1 self-check) |
+| Average time per question | 14.3 s |
+
+One run on 16 questions with synthetic data; results describe agreement with a known answer key,
+not real-world impact. Routing is rule-based, so route accuracy reflects the rules, not the model.
 
 ## 10. Deployment on SimonBB
 
@@ -265,13 +318,33 @@ exact expected numbers.
 - No action tracking after a decision (owner, due date, did it work?), and no equity review of
   interventions such as overbooking, which can burden patients with transportation barriers.
 - The validator checks number traceability, not whether a number is used in the right
-  context.
+  context. It allows small rounding differences, so a number very close to a tool output
+  (for example 99.9% vs 100%) also passes.
+- The Operations Agent compares only the options it chose to simulate in that run, so the
+  "best net impact" option can differ between runs.
+- Priority weights urgency and financial impact equally; an access problem with no revenue
+  loss (Site 3 Pediatrics) gets an impact score of 0.
 - The rule-based router covers common phrasings; unusual wording may need the UI buttons.
 - Next steps: connect a real scheduling source, model demand and backlog explicitly, and
   expose the tools through MCP for other agents.
+
+## How this was built
+
+I defined the business problem, KPIs, planted scenarios, agent workflow and evaluation,
+and deployed and tested the app on SimonBB. Much of the code was written with AI coding
+assistants and then reviewed and tested.
+
+## Changelog
+
+- **v3.5 (Dec 2026):** questions about periods outside the data (for example "January 2027"
+  or "next week") now get a clear message instead of last week's numbers; an LLM brief that
+  still fails the evidence check after one rewrite is replaced with the template built from
+  tool outputs; tool-count label corrected (11 tools in the Operations Agent); README screenshots.
 
 ## Tech stack
 
 Python · pandas · LangGraph · LangChain · Streamlit · pytest
 
-<!-- TODO: add a note on how AI coding assistants were used, if your course requires it. -->
+## License
+
+MIT. See [LICENSE](LICENSE).

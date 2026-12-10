@@ -450,6 +450,15 @@ def compose_review_node(state: dict, data: dict, llm: Any = None) -> dict:
 
 def validate_review_node(state: dict, data: dict) -> dict:
     v = validate_answer(state["answer"], state["evidence"])
+    if not v["passed"] and state.get("answer_source") == "llm" and state.get("compose_attempts", 0) > 1:
+        # Rewrite also failed: replace the LLM brief with the template built from tool outputs.
+        answer = template_review(state["ranking"], state["evidence"], state["tool_calls_made"], state["path"])
+        fallback = validate_answer(answer, state["evidence"])
+        reason = "LLM brief failed validation after one rewrite; replaced with template"
+        return {"answer": answer, "answer_source": "template", "llm_error": reason, "validation": fallback,
+                "interactions": log_interaction(state, "system→agent", reason),
+                "trace": state["trace"] + [{"step": "validate", "detail": {"llm_draft": v, "fallback": reason,
+                                                                           "template_passed": fallback["passed"]}}]}
     return {"validation": v, "trace": state["trace"] + [{"step": "validate", "detail": "passed" if v["passed"] else v}]}
 
 

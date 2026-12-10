@@ -345,6 +345,8 @@ def scan_anomalies(data: dict, store: EvidenceStore | None = None) -> dict:
                         "last_week": _pct(r["current"]) if is_rate else round(r["current"], 1),
                         "unit": "%" if is_rate else ("days" if kpi_name == "new_patient_lead_time" else "visits"),
                         "change_vs_baseline_pct": _pct(vs_base),
+                        # rates: percentage-point change vs baseline (easier to read than a relative %)
+                        "change_vs_baseline_pp": round(100 * (cur[kpi_name] - base[kpi_name]), 1) if is_rate else None,
                         "severity": abs(vs_base) if vs_base is not None else 0.0,
                     }
                 )

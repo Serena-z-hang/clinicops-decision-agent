@@ -16,11 +16,11 @@
 | | 之前 | 现在 |
 |---|---|---|
 | 谁决定步骤 | Python 写死的流程 | **LLM 根据目标自己决定** |
-| 工具数量 | 6 个，只用于单个诊所 | **10 个**，覆盖全网络扫描、诊断、playbook、模拟、排序 |
+| 工具数量 | 6 个，只用于单个诊所 | **11 个**，覆盖全网络扫描、诊断、playbook、模拟、排序 |
 | 能不能看到过程 | 只能看到最后的结果 | **实时显示每一步**，还有交互日志 |
 | 结论 | 单个诊所的方案 | **跨诊所的行动优先级** |
 
-## 3. 10 个工具（Agent 可以调用的）
+## 3. 11 个工具（Agent 可以调用的）
 
 - `scan_anomalies`：扫描全网络，找出指标明显变差的诊所
 - `compare_periods`：比较上周和前一周（或和正常基线）的 KPI
@@ -77,7 +77,7 @@ Agent 说 DONE 之后，系统先检查评估是否完整：有没有扫描全�
 ## 7. 课堂 Q&A 英文回答
 
 **"What makes it agentic?"**
-> "The manager gives the agent a goal, not a script. The LLM decides which of ten tools to call, reads each result, and decides the next step: it scans the network, investigates the flagged clinics, looks up the playbook, simulates options, and ranks the actions. You can watch each decision live in the execution trace."
+> "The manager gives the agent a goal, not a script. The LLM decides which of eleven tools to call, reads each result, and decides the next step: it scans the network, investigates the flagged clinics, looks up the playbook, simulates options, and ranks the actions. You can watch each decision live in the execution trace."
 
 **"What tools can the agent call?"**
 > "Ten Python tools: a network anomaly scan, period comparisons, capacity, no-show and access breakdowns, an event log, driver diagnosis, an operations playbook lookup, an intervention simulator, and an action-ranking tool. The model never calculates numbers itself."

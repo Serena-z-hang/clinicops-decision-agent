@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from datetime import date
 
 from src import config as cfg
 
@@ -86,6 +87,44 @@ def extract_entities(text: str) -> dict:
     return {"site": site, "department": department, "metric": metric}
 
 
+_MONTHS = {
+    "january": 1, "jan": 1, "february": 2, "feb": 2, "april": 4, "apr": 4, "june": 6, "jun": 6,
+    "july": 7, "jul": 7, "august": 8, "aug": 8, "september": 9, "sept": 9, "sep": 9,
+    "october": 10, "oct": 10, "november": 11, "nov": 11, "december": 12, "dec": 12,
+}
+# "may" and "march" are also ordinary words, so they only count next to a number.
+_AMBIGUOUS_MONTHS = {"may": 5, "march": 3, "mar": 3}
+_IN_RANGE_MONTHS_2026 = {8, 9, 10, 11}
+
+
+def out_of_range_period(text: str) -> str | None:
+    """Return a short reason if the question asks about a period the data does not cover.
+
+    The synthetic data covers cfg.DATA_START..cfg.DATA_END (13 weeks of 2026). Without this
+    check a question like "visits in January 2027" was answered with last week's numbers.
+    """
+    t = text.lower()
+    if re.search(r"\bnext (week|month|quarter|year)\b|\btomorrow\b|\bforecast\b|\bpredict", t):
+        return "asks about the future"
+    for y, mth, d in re.findall(r"\b(20\d\d)-(\d{1,2})-(\d{1,2})\b", t):
+        try:
+            asked = date(int(y), int(mth), int(d))
+        except ValueError:
+            continue
+        if not (cfg.DATA_START <= asked <= cfg.DATA_END):
+            return f"date {asked.isoformat()} is outside the data"
+    years = {int(y) for y in re.findall(r"\b(20\d\d)\b", t)}
+    other_years = sorted(y for y in years if y != cfg.DATA_END.year)
+    if other_years:
+        return f"year {other_years[0]} is outside the data"
+    months = [n for w, n in _MONTHS.items() if re.search(rf"\b{w}\b", t)]
+    months += [n for w, n in _AMBIGUOUS_MONTHS.items() if re.search(rf"\b{w}\s+(\d{{1,2}}|20\d\d)\b", t)]
+    outside = [n for n in months if n not in _IN_RANGE_MONTHS_2026]
+    if outside:
+        return f"month {outside[0]} of {cfg.DATA_END.year} is outside the data"
+    return None
+
+
 def is_clinical(text: str) -> list[str]:
     return _any(CLINICAL_PATTERNS, text.lower())
 
@@ -103,6 +142,9 @@ def route_question(text: str) -> Route:
         return Route("out_of_scope", reason="clinical question", matched=clinical, **ents)
     if not _any(OPERATIONS_WORDS, t):
         return Route("out_of_scope", reason="not about clinic operations", **ents)
+    period = out_of_range_period(t)
+    if period:
+        return Route("clarify", reason=f"outside data range: {period}", **ents)
 
     has_segment = ents["site"] is not None
     decide = _any(DECIDE_PATTERNS, t)

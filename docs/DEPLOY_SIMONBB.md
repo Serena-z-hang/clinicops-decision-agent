@@ -3,9 +3,11 @@
 > Fill in the bracketed items from the course deployment instructions (or from how the
 > Travel Agent assignment was launched). Do not guess the port or URL.
 
-- **Port:** [ask / course instructions]
-- **Public URL pattern the professor uses:** [course instructions]
-- **Extra Streamlit flags required by the platform (if any):** [course instructions]
+- **Public URL:** https://simonbb.com/app/clinicops/
+- **Host / port:** crait10 / **10285** (assigned by SimonBB when the app was created)
+- **How the URL was registered:** simonbb.com → My Stuff → Apps → Create a New App
+  (Path `clinicops`, type Web). SimonBB assigns the port.
+- **Extra Streamlit flags:** none needed (same setup as the Travel Agent app)
 
 ## 1. Get the code onto SimonBB
 
@@ -59,10 +61,14 @@ Stop it with `bash scripts/run_app.sh stop`. Logs: `logs/streamlit.log`.
 - Is there a usage limit on the `simonbb` model?
 - Must the app stay online after the presentation for grading?
 
-## Updating to a new version
+## Updating to a new version (keeps evaluation results)
 
 ```bash
-bash scripts/run_app.sh stop
-# upload and unzip the new release as in step 1
-python -m pytest && bash scripts/run_app.sh start <PORT>
+cd ~/clinicops-decision-agent && bash scripts/run_app.sh stop
+cp -r ~/clinicops-decision-agent/eval/results ~/eval_results_backup
+cd ~ && rm -rf clinicops-decision-agent
+python -m zipfile -e <release>.zip clinicops-decision-agent
+cp ~/eval_results_backup/* ~/clinicops-decision-agent/eval/results/
+cd ~/clinicops-decision-agent && python -m pytest -q
+bash scripts/run_app.sh start 10285
 ```

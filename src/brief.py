@@ -253,10 +253,11 @@ def template_triage(record: dict) -> str:
         for a in items:
             if a["unit"] == "%":
                 change = f"{a['prior_week']}% -> {a['last_week']}%"
+                vs_base = f"{a['change_vs_baseline_pp']:+} pp vs baseline"
             else:
                 change = f"{a['prior_week']} -> {a['last_week']} {a['unit']}"
-            parts.append(f"{a['kpi_label']} {change} "
-                         f"({a['change_vs_baseline_pct']:+}% vs baseline)")
+                vs_base = f"{a['change_vs_baseline_pct']:+}% vs baseline"
+            parts.append(f"{a['kpi_label']} {change} ({vs_base})")
         lines.append(f"{i}. **{seg}**: " + "; ".join(parts))
     top = anomalies[0]
     lines.append(f"\nSuggested first step: investigate **{top['site']} / {top['department']}**.")

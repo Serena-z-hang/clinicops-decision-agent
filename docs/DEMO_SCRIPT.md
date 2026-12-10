@@ -16,15 +16,20 @@ Scenarios 1–4 once. Results are cached per question, so the live demo responds
 
 ## Recommended live-demo order (4 minutes, talk while clicking)
 
-1. **Problem (20 s):** weekly ops review: what changed, why, what first. Link to hospital BA internship.
-2. **Dashboard (30 s):** heatmap + flagged list (Scenario 1).
-3. **Run the Operations Agent (60–90 s):** Dashboard button → watch the live trace: it scans,
-   picks clinics, calls tools, looks up the playbook, simulates, ranks. Point out tool calls by
-   the agent vs auto-completed steps.
-4. **Evidence + drivers (30 s):** priority cards; Site 2 utilization did *not* fall (capacity, not efficiency).
-5. **Prioritize (20 s):** priority matrix: #1 Site 1 / Primary Care, restore reminders, $5,550/wk.
-6. **Simulate (20 s):** What-if: backfilling Site 2 recovers 63 visits but −$605/wk.
-7. **Business value (20 s):** record the decision → Weekly Review → AI recommends, manager decides.
+1. **Opening (60 s):** children's hospital BA internship (40+ interviews, intake and scheduling
+   bottlenecks) → problems were found one interview at a time → a manager needs three answers every
+   week: what changed, why, what first → a dashboard answers only the first. Full script in
+   `docs/PRESENTATION_GUIDE_zh.md` §0.5.
+2. **Q1 What changed (30 s):** KPI cards → heatmap → flagged list.
+3. **Q2 Why (60 s):** Run the Operations Agent → trace: scan, diagnose, playbook, simulate;
+   self-check finds two skipped clinics and the agent finishes them. Site 2 = capacity, not
+   efficiency (likely driver).
+4. **Q3 Fix first (35 s):** priorities + matrix: #1 Site 1 / Primary Care, restore reminders,
+   about $5,550/wk; Site 2 backfill recovers 63 visits but about −$605/wk (trade-off).
+5. **Manager decides (25 s):** record the decision → Weekly Review.
+6. **Close (30 s):** 16/16 eval, limits (synthetic, illustrative $, not used in a real hospital),
+   callback to the hospital story.
+7. *(Optional)* What-if simulator for Site 2 if time or asked.
 
 > Only show steps 3's "tool calls by the agent" live on SimonBB (LLM mode). In rule-based mode
 > the trace shows auto-completed steps and the Agent box stays grey; say so if asked.
