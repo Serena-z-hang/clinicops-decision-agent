@@ -1,6 +1,6 @@
 {
   "mode": "llm",
-  "run_at": "2026-12-03T19:24:45",
+  "run_at": "2026-12-05T13:24:29",
   "questions": 16,
   "passed": "16/16",
   "route_correct": "16/16",
@@ -10,10 +10,11 @@
   "evidence_check_passed": "12/12",
   "investigations_answered_by_llm_agent": "7/7",
   "answers_written_by_llm": "10/16",
-  "avg_seconds": 14.25,
+  "avg_seconds": 14.26,
   "agent_review_ranking_correct": true,
-  "agent_review_path": "llm_agent+auto_completion",
-  "agent_review_tool_calls_by_agent": 7,
-  "agent_review_auto_completed_steps": 11,
+  "agent_review_path": "llm_agent",
+  "agent_review_tool_calls_by_agent": 14,
+  "agent_review_auto_completed_steps": 0,
+  "agent_review_self_checks": 1,
   "note": "Synthetic data with planted scenarios. Measures agreement with the answer key, not real-world impact."
 }
